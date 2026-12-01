@@ -1,5 +1,50 @@
 # Prüfstände und historische Nachweise
 
+## Nachprüfung fremder Komponentenfilter – 1. Dezember 2026
+
+Nach den zusätzlichen Screenshots wurde die Prüfung auf die vollständige
+HTML-Zuordnung erweitert. Die Rückmeldung nennt Firefox **153.7.0 ESR** unter
+Windows 11, die normale öffentliche Adresse ohne Query-Parameter und denselben
+Fehler auch in einem privaten Fenster. Ein ausschließlich alter Profilzustand
+ist damit keine ausreichende Erklärung.
+
+Die aktuell veröffentlichten HTML-Abrufe mit und ohne Komprimierung waren
+byteidentisch. Direkte Prüfungen der öffentlichen Seite in Chromium, Playwright-
+Firefox 155 und dem separat von Mozilla geladenen Firefox 153.7.0 ESR ergaben
+je drei korrekt eingeordnete Seitenleisten, sechs korrekt eingeordnete Abschnitte,
+keine doppelten IDs und keine sichtbaren Komponentenfelder in der Katalogansicht.
+Der ESR-Vergleich wurde unter **macOS**, nicht Windows ausgeführt. Zwölf Besuche/
+Neuladevorgänge mit aktiviertem HTTP-Cache, deutscher Sprache und einer Windows-
+Browserkennung sowie 48 Bereichswechsel reproduzierten den Fehler ebenfalls nicht.
+Eine Browserkennung emuliert kein Betriebssystem.
+
+Der neue Test `sidebar-structure.spec.js` prüft die Struktur vor und nach dem
+Anwendungsstart, eindeutige IDs, korrekt zugeordnete Felder, genau eine sichtbare
+Filterüberschrift und ausgeblendete Nachfahren sämtlicher inaktiver Seitenleisten.
+Auf dem bisherigen Fixstand `3a89524` erfolgreich:
+
+- ESLint, Prettier, TypeScript und alle 79 Unit-/Architekturtests.
+- Beide Builds und die Artefakt-/Release-Isolationsprüfungen.
+- 33 Release-Tests in Chromium, Firefox und WebKit.
+- Zusätzlich alle elf Release-Tests und 135 von 138 End-to-End-Abläufen in der
+  unveränderten Firefox-153.7.0-ESR-Version über den BiDi-Treiber.
+
+Die drei übrigen ESR-Abläufe betreffen ausschließlich die Druckansicht. Die
+Treiberimplementierung von `updateEmulateMedia()` ist leer; ein isolierter Test
+bestätigt, dass nach `emulateMedia({media: 'print'})` weiterhin das Bildschirmmedium
+aktiv bleibt. Diese drei Ergebnisse sind keine Druckabnahme für ESR. Die regulären
+Drucktests im Playwright-Browser waren im vorausgehenden vollständigen Lauf erfolgreich.
+
+Die früheren Margin-/Einrückungsregeln adressieren Anforderungskarten und
+Praktik-/Themenüberschriften, keine der Seitenleisten oder ihre Filter. Ein kausaler
+Zusammenhang mit dem Screenshot wurde nicht nachgewiesen. Die erste Korrektur
+sichert die Sichtbarkeit inaktiver Panels ab, ist aber weiterhin **kein gesicherter
+Nachweis für die Behebung des vollständigen Windows-Fehlerbilds**. Zur weiteren
+Eingrenzung wird die tatsächliche Elementzuordnung aus dem fehlerhaften Fenster
+benötigt; daraus lässt sich eine veränderte HTML-Struktur von einem Darstellungsfehler
+bei korrekter Struktur unterscheiden. Bis dahin wird kein weiterer vermuteter
+Produktionsfehler als behoben dokumentiert.
+
 ## Seitenleisten-Stabilisierung – 1. Dezember 2026
 
 Ausgangsstand: `origin/main` bei `6414686` (PR #31). Feature-Branch:

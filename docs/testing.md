@@ -173,3 +173,12 @@ prüft das Verhalten bei größerem Inhalt. Zusätzliche Browserkontexte mit
 Skalierungsfaktoren 1,25 und 1,5 sowie blockierten Webfonts prüfen Ersatzschriften
 und Layoutgrenzen. Die Tests laufen in Chromium, Firefox und WebKit. Diese
 Kontexte ersetzen keinen Test auf einer echten Windows-11-Installation.
+
+Die ergänzende Release-Prüfung `sidebar-structure.spec.js` hält das Anwendungsskript
+zurück und kontrolliert die geparste HTML-Struktur vor und nach der Initialisierung:
+IDs sind eindeutig, alle sechs Upload-/Filterabschnitte liegen in ihren drei
+Seitenleisten, die Seitenleisten gehören zum `aside` und `main` bleibt daneben im
+Arbeitsbereich. Nach Bereichswechseln darf genau eine Überschrift „Inhalte filtern“
+sichtbar sein; auch sämtliche Nachfahren inaktiver Seitenleisten müssen ohne
+Layoutfläche bleiben. Dies erfasst insbesondere fremde Komponentenfilter in der
+Katalogansicht und aus ihrem Container geratene Abschnitte.

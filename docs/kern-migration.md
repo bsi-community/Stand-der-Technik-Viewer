@@ -589,3 +589,9 @@ Die Änderung ist eine gezielte Absicherung dieser Layoutgrenzen. Der genaue
 Auslöser des ursprünglichen Screenshots und die Abnahme auf dem betroffenen
 Windows-Gerät bleiben zu bestätigen. Prüfungen stehen in
 [testing.md](testing.md) und [verification.md](verification.md).
+
+Die Nachprüfung mit den zusätzlichen Screenshots umfasst jetzt auch die
+HTML-Zuordnung und Eindeutigkeit aller Seitenleisten sowie Firefox 153.7.0 ESR.
+Auch dort konnte der vollständige Windows-Fehler unter macOS nicht reproduziert
+werden. Die Abnahme dieses konkreten Fehlerbilds bleibt offen; Details und
+Testtreibergrenzen stehen im aktuellen [Prüfbericht](verification.md).
