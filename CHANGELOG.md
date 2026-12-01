@@ -20,6 +20,8 @@ Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1
 
 ### Behoben
 
+- Seitenleisten bereits im initialen HTML auf den aktiven Arbeitsbereich begrenzt; Ansichtswechsel synchronisieren native Sichtbarkeit und CSS-Zustand. Geschlossene Upload-/Filterbereiche werden ausdrücklich aus dem Layout genommen, und die Seitenleiste verwendet einen einfachen vertikalen Fluss statt eines zusätzlichen Grids. Dies sichert insbesondere verzögerten Seitenaufbau und erneute Layoutberechnungen ab.
+
 - Praktik- und Themen-Accordions besitzen seitliche Innenabstände und reservierten Platz für das Aufklappsymbol; ID-Hervorhebungen, lange Titel und UUIDs bleiben innerhalb des Rahmens.
 - Unteranforderungen werden in KERN wieder entsprechend ihrer OSCAL-Verschachtelung eingerückt, einschließlich weiterer Unterebenen, ungegliederter Kataloge und Druckansicht. Die responsive Einrückung lässt auch bei großer Tiefe Platz für lesbare Inhalte.
 

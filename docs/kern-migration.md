@@ -570,3 +570,22 @@ Die historische Legacy-Vergleichsansicht erhält diesen Filter nicht.
 Die Prüfstrategie steht in [testing.md](testing.md). Die offenen fachlichen
 Abnahmen, insbesondere Screenreader, reale Druckdialoge und BundesSans, bleiben
 von diesen Änderungen unberührt.
+
+## Stabilisierung der Seitenleisten – 1. Dezember 2026
+
+Die inaktiven Komponenten- und Mapping-Seitenleisten tragen bereits im HTML
+`hidden`. Die Navigation hält dieses Attribut und die bestehende CSS-Klasse
+synchron. Dadurch hängen Sichtbarkeit und Tastaturzugang nicht erst vom Laden
+des dynamisch eingebundenen KERN-Stylesheets ab. Geschlossene
+`sidebar-section`-Inhalte erhalten ausdrücklich `display: none`; beim Öffnen
+bleiben die vorhandenen KERN-Details und ihre Eingabefelder unverändert nutzbar.
+Der äußere Bereich jeder Seitenleiste verwendet normalen Blockfluss; das
+zweispaltige Arbeitsbereichs-Grid und die mobile Anordnung bleiben erhalten.
+
+Anlass ist ein Bericht zu ausgebrochenen Komponentenfeldern in der Katalogansicht
+unter Firefox/Windows 11. Reproduziert wurde die fehlende initiale Ausblendung bei
+verzögertem CSS-/Skriptladen, nicht der vollständige gemeldete Windows-Zustand.
+Die Änderung ist eine gezielte Absicherung dieser Layoutgrenzen. Der genaue
+Auslöser des ursprünglichen Screenshots und die Abnahme auf dem betroffenen
+Windows-Gerät bleiben zu bestätigen. Prüfungen stehen in
+[testing.md](testing.md) und [verification.md](verification.md).

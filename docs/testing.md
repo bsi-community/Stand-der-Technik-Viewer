@@ -157,3 +157,19 @@ bei 1440, 820, 375 und 320 Pixeln. Ein 24 Ebenen tiefer Katalog mit langer ID
 sichert die verfügbare Lesebreite ab; eine Druckkopie erhält die Hierarchie und
 lässt die Aufklappzustände im Arbeitsbereich unverändert. Der Druckdialog wird
 ersetzt. Synthetische Fixtures und Screenshots bleiben getrennt von Echtdaten.
+
+## Seitenleisten bei verzögertem Start und erneutem Layout
+
+`sidebar-startup.spec.js` hält Stylesheets, Anwendungsskripte oder Schriftdateien
+zurück. Auch vor dem fertigen Start müssen die inaktiven Seitenleisten und ihre
+Eingabefelder verborgen sein. Nach Freigabe werden beide Arbeitsbereiche bedient.
+`sidebar-layout.spec.js` prüft alle drei Arbeitsbereiche, unabhängiges Aufklappen,
+Tastaturfokus, erhaltene Eingaben, wiederholte Ansichtswechsel, Scrollen und
+Fensterbreiten von 320 bis 1895 Pixeln einschließlich beider Seiten des
+800-Pixel-Umbruchs. Messungen verlangen Eingabefelder innerhalb der Seitenleiste,
+getrennte Inhalts-/Seitenleistenflächen und fehlenden horizontalen Überlauf.
+Ein synthetischer Katalog mit 1001 Controls und Aktualisierungen anderer Modelle
+prüft das Verhalten bei größerem Inhalt. Zusätzliche Browserkontexte mit
+Skalierungsfaktoren 1,25 und 1,5 sowie blockierten Webfonts prüfen Ersatzschriften
+und Layoutgrenzen. Die Tests laufen in Chromium, Firefox und WebKit. Diese
+Kontexte ersetzen keinen Test auf einer echten Windows-11-Installation.

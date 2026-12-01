@@ -1,5 +1,55 @@
 # Prüfstände und historische Nachweise
 
+## Seitenleisten-Stabilisierung – 1. Dezember 2026
+
+Ausgangsstand: `origin/main` bei `6414686` (PR #31). Feature-Branch:
+`codex/sidebar-layout-stability`. Anlass: ausgeblendete Komponentenfelder erscheinen
+laut Fehlerbericht in Firefox unter Windows 11 rechts neben der Katalog-Seitenleiste
+auf der veröffentlichten GitHub-Pages-Seite.
+
+Die ausgelieferte HTML-Datei entsprach beim Vergleich bytegenau dem aus diesem
+Main-Stand gebauten Release. Der vollständige Screenshot-Zustand ließ sich lokal
+nicht reproduzieren. Reproduzierbar war dagegen eine Sichtbarkeitslücke beim Start:
+Ohne das noch ausstehende Stylesheet oder Anwendungsskript waren die inaktiven
+Seitenleisten sichtbar. Die sechs entsprechenden Tests (zwei Verzögerungen in
+drei Browsern) schlugen vor der Änderung fehl und bestehen danach. Native
+`hidden`-Attribute, synchronisierte Navigation, explizit ausgeblendete geschlossene
+Abschnitte und ein einfacher vertikaler Seitenleistenfluss sichern diese Grenzen ab.
+
+Erfolgreich geprüft unter macOS mit Node.js 24.22.3 und den festgelegten Paketversionen:
+
+- ESLint, vollständige Prettier-Prüfung und TypeScript-Prüfung.
+- 79 Unit-/Architekturtests in 10 Dateien.
+- 414 Browsertests in Chromium, Firefox und WebKit, darunter 15 neue Fälle für
+  Seitenleisten, Uploads, Filter, Tastatur, Ansichtswechsel, schmale Fenster,
+  Skalierungsfaktoren 1,25/1,5, Ersatzschriften und einen Katalog mit 1001 Controls.
+- 30 Release-Tests in den drei Browsern, darunter neun Fälle mit verzögertem Laden
+  von Stylesheet, Skript oder Schrift.
+- Entwicklungs- und Release-Build samt Artefakt- und Release-Isolationsprüfung.
+- Alle zehn Legacy-Bildvergleiche pixelidentisch; keine Referenzen geändert.
+- `git diff --check` und lokale Dokumentationslinks.
+
+Zusätzlich wurde der vorhandene `BSI-Stand-der-Technik-Kernel-G0-catalog.json`
+mit 899 Anforderungen im fertigen Release-Build in allen drei Browsern geladen.
+Fünf Durchläufe mit Bereichswechseln, Öffnen/Schließen und Fensterwechseln zwischen
+600 und 1895 Pixeln erzeugten keine Browser-Laufzeitfehler oder sichtbaren
+inaktiven Seitenleisten. Desktop- und schmale Firefox-Aufnahmen wurden visuell geprüft.
+
+Im ersten vollständigen Lauf scheiterten zwei bestehende Chromium-Hierarchietests,
+weil ihr `locator.all()` vor Abschluss des asynchronen Dateiimports ausgeführt
+werden konnte. Die Tests warten jetzt auf die gerenderten Anforderungen bzw. die
+ungegliederte Ansicht. Danach bestand der vollständige Lauf ohne Wiederholungen.
+Die Änderung betrifft die Testsynchronisation; kein Anwendungscode zur Hierarchie
+oder Druckdarstellung wurde angepasst.
+
+Die lokale Vorschau und Schritte für eine Windows-Prüfung stehen in
+[kern-preview.md](kern-preview.md#seitenleisten-prüfen). Der genaue Auslöser des
+ursprünglichen Windows-Zustands ist nicht abschließend nachgewiesen; die Abnahme
+auf dem betroffenen Gerät bleibt offen. Browserkontexte mit verändertem
+Skalierungsfaktor ersetzen weder Windows noch echten Browserzoom. Die bestehende
+öffentliche Seite wurde nicht verändert; Push, PR und Veröffentlichung folgen
+separat durch den Nutzer.
+
 ## Katalogfilter und Hierarchielayout – 1. Dezember 2026
 
 Ausgangsstand: `origin/main` bei `21da432` (PR #23). Feature-Branch:

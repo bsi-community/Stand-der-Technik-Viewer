@@ -21,6 +21,10 @@ export function setSidebarMode(mode) {
   var isCatalog = mode === 'catalog';
   var isComponent = mode === 'component';
   var isMapping = mode === 'mapping';
+  // Native hidden also protects the inactive panels before the stylesheet arrives.
+  uiStore.els.catalogPanel.hidden = !isCatalog;
+  uiStore.els.componentPanel.hidden = !isComponent;
+  uiStore.els.mappingPanel.hidden = !isMapping;
   uiStore.els.catalogPanel.classList.toggle('hidden', !isCatalog);
   uiStore.els.componentPanel.classList.toggle('hidden', !isComponent);
   uiStore.els.mappingPanel.classList.toggle('hidden', !isMapping);
