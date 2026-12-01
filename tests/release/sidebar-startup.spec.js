@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { component } from '../fixtures/documents.js';
 
 for (const resource of ['stylesheet', 'script', 'font']) {
   test(`inactive sidebars stay hidden while ${resource} is delayed`, async ({ page }) => {
@@ -29,6 +30,13 @@ for (const resource of ['stylesheet', 'script', 'font']) {
       await page.locator('#tab-list').click();
       await expect(page.locator('#tab-records')).toBeVisible();
       await page.locator('#tab-components').click();
+      await expect(page.locator('#componentPanel')).toBeHidden();
+      await expect(page.locator('#componentTab .workspace-empty-state')).toBeVisible();
+      await page.locator('#compFile').setInputFiles({
+        name: 'component.json',
+        mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify(component)),
+      });
       await expect(page.locator('#componentPanel')).toBeVisible();
       await expect(page.locator('#catalogPanel')).toBeHidden();
       await page.locator('#componentPanel [data-section="upload"] > summary').click();

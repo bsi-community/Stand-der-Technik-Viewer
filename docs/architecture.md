@@ -38,6 +38,22 @@ identifiziert oder repariert keine vorgeschalteten Browser-, Proxy- oder
 Seite ist davon nicht abgedeckt. Bei Änderungen an `index.html` den lokalen
 Vite-Entwicklungsserver neu starten, damit auch die gebündelte Ersatzvorlage aktuell ist.
 
+## Sichtbarkeit leerer Arbeitsbereiche
+
+`app/store.js` bestimmt mit `hasLoadedSource(mode)` anhand der geladenen Quellen,
+ob ein Arbeitsbereich belegt ist. Trefferzahlen und die Zahl der enthaltenen
+Datensätze haben darauf keinen Einfluss. `app/navigation.js` synchronisiert im
+KERN-Modus das native `hidden` des äußeren `aside`, die Klasse `empty-workspace`
+und die Verfügbarkeit der Diagrammtabs. Die drei Inhaltsrenderer verwenden dieselbe
+Quellenprüfung für ihre Uploadansicht. Quellenaktivierung und Zurücksetzen
+aktualisieren den Zustand auch bei Hintergrundimporten.
+
+Der leere Zustand benötigt keine zweite Oberflächenstruktur: Vorhandene Upload- und
+Filterknoten bleiben erhalten. Nur das Grid wechselt zu einer zentrierten Spalte und
+die Übersicht wird ausgeblendet. Beim Entfernen der letzten Quelle führt die
+Navigation zur Inhaltsansicht zurück; der Quellenpicker fokussiert die neue
+Uploadüberschrift statt ein verborgenes Element der Seitenleiste.
+
 ## Zuständigkeiten
 
 | Bereich          | Verantwortung                                                                    | Nicht dort ablegen                      |

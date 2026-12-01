@@ -39,6 +39,7 @@ import { showMsg } from '../shared/ui/messages.js';
 import { msUpdateSummary } from '../shared/ui/multiselect.js';
 
 export function clearCatalogUI() {
+  clearTimeout(catalogStore._searchDebounceTimer);
   uiStore.els.listTab.innerHTML = '';
   var g = document.querySelector('#graph');
   if (g)
@@ -139,6 +140,7 @@ export function clearCatalogUI() {
 }
 
 export function clearComponentUI() {
+  clearTimeout(componentStore._componentSearchDebounceTimer);
   uiStore.els.componentTab.innerHTML = '';
   var g = document.querySelector('#graph');
   if (g)
@@ -166,9 +168,11 @@ export function clearComponentUI() {
     sourceStore.activeComponentSourceIndex = -1;
     refreshComponentSourceSelect();
   }
+  updateVisualizationContext();
 }
 
 export function clearMappingUI() {
+  clearTimeout(mappingStore._mappingSearchDebounceTimer);
   uiStore.els.mappingTab.innerHTML = '';
   uiStore.mappingEls.fileInfo.textContent = 'Mappings: keine Datei';
   uiStore.mappingEls.countInfo.textContent = '–';
@@ -191,6 +195,7 @@ export function clearMappingUI() {
     sourceStore.activeMappingSourceIndex = -1;
     refreshMappingSourceSelect();
   }
+  updateVisualizationContext();
 }
 
 export function resetAllFilters() {

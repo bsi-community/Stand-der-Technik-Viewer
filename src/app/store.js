@@ -57,3 +57,13 @@ export const hierarchyStore = {
   targetHierarchyRenderedCanvasWidth: undefined,
   targetHierarchyRenderedCanvasHeight: undefined,
 };
+
+/** Loaded documents, independent of record counts and active filter results. */
+export function hasLoadedSource(mode) {
+  const sources = {
+    catalog: sourceStore.loadedCatalogSources,
+    component: sourceStore.loadedComponentSources,
+    mapping: sourceStore.loadedMappingSources,
+  };
+  return Boolean(sources[mode]?.length);
+}

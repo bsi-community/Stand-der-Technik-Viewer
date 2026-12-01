@@ -6,6 +6,10 @@ Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1
 
 ## Unveröffentlicht
 
+### Geändert
+
+- Ohne geladenes Dokument zeigen Katalog-, Komponenten- und Mappingansicht ausschließlich ihren zentrierten Uploadbereich. Die Seitenleiste und die Übersicht erscheinen erst mit einem geladenen Dokument des jeweiligen Bereichs; ein Filter ohne Treffer blendet sie nicht aus. Nach Entfernen der letzten Quelle kehrt auch eine Diagrammansicht zum Uploadbereich zurück.
+
 ### Hinzugefügt
 
 - Katalogfilter „Elementare Gefährdungen“ für `threats` mit Mehrfachauswahl, Option für Anforderungen ohne Zuordnung, Filterwertsuche und gemeinsamem Zurücksetzen. Sichtbarkeit und Werte folgen dem aktiven Katalog.

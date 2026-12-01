@@ -2,7 +2,7 @@
 import { isKern, kernContent, kernTable } from '../../shared/ui/kern.js';
 import { addRelationshipHelp } from './relationship-help.js';
 import { renderKernMappingDocumentInfo } from './document-info.js';
-import { mappingStore, uiStore } from '../../app/store.js';
+import { mappingStore, uiStore, hasLoadedSource } from '../../app/store.js';
 import { getCatalogPreviewParamMap } from '../../app/catalog-lookup.js';
 import { mappingRelationshipSymbol } from '../../domain/mapping.js';
 import { appendMappingNotes, renderMappingGaps } from './filters.js';
@@ -245,7 +245,11 @@ export function renderMappingView() {
     mappingViewportScrollbarCleanup = null;
   }
   uiStore.els.mappingTab.innerHTML = '';
-  if (!mappingStore.mappingState.metadata && !mappingStore.mappingState.entries.length) {
+  if (
+    isKern()
+      ? !hasLoadedSource('mapping')
+      : !mappingStore.mappingState.metadata && !mappingStore.mappingState.entries.length
+  ) {
     renderSelectionState(
       uiStore.mappingEls.selectionState,
       'Mappingstatus',

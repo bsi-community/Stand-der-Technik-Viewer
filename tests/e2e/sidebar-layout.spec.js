@@ -142,6 +142,8 @@ test('background updates and a large catalog cannot expose inactive upload contr
 test('opening and closing retains values and excludes closed fields from keyboard focus', async ({
   page,
 }) => {
+  await page.locator('#file').setInputFiles(file(catalog));
+  await expect(page.locator('#listTab .control-card')).toHaveCount(3);
   const panel = page.locator('#catalogPanel');
   const upload = panel.locator('[data-section="upload"]');
   await upload.locator(':scope > summary').click();
@@ -167,6 +169,11 @@ for (const scale of [1.25, 1.5]) {
       await page.route('**/*.woff2', (route) => route.abort());
       await page.reload();
       await page.locator('#tab-list').click();
+      for (const area of areas) {
+        await page.locator(`#tab-${area.tab}`).click();
+        await page.locator(`#${area.file}`).setInputFiles(file(area.doc));
+        await expect(page.locator(`#${area.panel}`)).toBeVisible();
+      }
       for (const width of [1536, 1024, 801, 800, 640]) {
         await page.setViewportSize({ width, height: 768 });
         for (const area of areas) {

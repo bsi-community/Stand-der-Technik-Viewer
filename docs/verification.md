@@ -1,5 +1,40 @@
 # Prüfstände und historische Nachweise
 
+## Zentrierte leere Arbeitsbereiche – 1. Dezember 2026
+
+Ausgangsstand: `0b2bf32` (Merge von PR #32), neuer Branch
+`codex/center-empty-workspaces`. Ohne geladene Quelle des jeweiligen Modells bleibt
+nur der zentrierte Uploadbereich sichtbar. Die Sichtbarkeit richtet sich nach den
+geladenen Dokumenten; leere Suchergebnisse und Dokumente ohne Datensätze behalten
+ihr Seitenmenü. Die letzte Quelle zu entfernen führt aus jeder Darstellung zurück
+zum Uploadbereich und setzt den Fokus auf dessen Überschrift. Ausstehende
+Suchaktualisierungen werden beim Leeren abgebrochen, damit sie diesen Fokus nicht
+durch erneutes Rendering entfernen.
+
+Erfolgreich geprüft unter macOS mit Node.js 24.22.3 und Playwright 1.63.0:
+
+- ESLint, Prettier, Typprüfung und 79 Unit-/Architekturtests.
+- Entwicklungsbuild und Prüfung des statischen Artefakts.
+- 453 Browsertests in Chromium, Firefox und WebKit, darunter die neuen Abläufe
+  für alle drei Arbeitsbereiche: Tastatur-Dateiauswahl, URL, Drag-and-drop,
+  ungültige Dateien und anschließende Wiederherstellung, mehrere Quellen,
+  Quellenentfernung, Wechsel zu leeren Bereichen, Rückkehr von der Startseite,
+  Filter ohne Treffer und Dokumente ohne Datensätze.
+- Abschließend 54 gezielte Browserprüfungen einschließlich zusätzlicher
+  Assertions für tatsächlich leere Suchergebnisse und fehlende JavaScript-Fehler.
+- Alle zehn Legacy-Bildvergleiche identisch; die Referenz wurde nicht verändert.
+- Release-Build einschließlich Isolationsprüfung sowie 39 Release-Browsertests.
+  Die bisherigen Prüfungen beschädigter Startstrukturen und verzögerter Assets
+  bleiben erhalten.
+- Leere Ansichten bei 320, 375, 800, 1440 und 1895 CSS-Pixeln auf Zentrierung und
+  Seitenüberlauf geprüft. Desktop- und Mobilbilder wurden zusätzlich visuell
+  kontrolliert. Bestehende Seitenleistenprüfungen decken weiterhin Skalierung
+  mit 125/150 %, Ersatzschriften, große Kataloge und wiederholte Ansichtswechsel ab.
+
+Keine neue Betriebssystemprüfung unter Windows, Screenreader-Abnahme oder Live-
+Veröffentlichung. Externe Antworten werden in den automatisierten Tests durch
+synthetische Fixtures ersetzt. Die bisherigen datierten Nachweise folgen unverändert.
+
 ## Wiederherstellung des nachgewiesenen Windows-Fehlerbilds – 1. Dezember 2026
 
 Ausgangsstand dieses Folgeschritts: `aeb75db` auf

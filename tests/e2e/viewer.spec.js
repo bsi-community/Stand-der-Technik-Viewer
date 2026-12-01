@@ -38,12 +38,14 @@ test.afterEach(async ({ page }) => {
 test('start, model tabs and legacy URL preserve navigation', async ({ page }) => {
   await expect(page.locator('#homeTab')).toBeVisible();
   await page.locator('#tab-list').click();
-  await expect(page.locator('#catalogPanel')).toBeVisible();
+  await expect(page.locator('#catalogPanel')).toBeHidden();
+  await expect(page.locator('#listTab .workspace-empty-state')).toBeVisible();
   await page.goto('Stand%20der%20Technik-Viewer.html?primary_tab=components#bookmark');
   await expect(page.locator('#homeTab')).toBeVisible();
   await expect(page).toHaveURL(/primary_tab=components#bookmark$/);
   await page.locator('#tab-components').click();
-  await expect(page.locator('#componentPanel')).toBeVisible();
+  await expect(page.locator('#componentPanel')).toBeHidden();
+  await expect(page.locator('#componentTab .workspace-empty-state')).toBeVisible();
 });
 test('catalog: nested controls, parameters, search, reset and diagrams', async ({ page }) => {
   await upload(page, '#file', catalog, 'catalog.json');

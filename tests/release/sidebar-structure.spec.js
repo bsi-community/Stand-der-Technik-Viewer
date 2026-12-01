@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { catalog, component, mapping } from '../fixtures/documents.js';
 
 const panels = [
   { id: 'catalogPanel', tab: 'list', fields: ['file', 'urlInput', 'bsiCatalogSelect', 'q'] },
@@ -71,6 +72,19 @@ test('upload and filter markup remains unique and contained before and after ini
     await checkStructure(page);
     release();
     await expect(page.locator('.registry-hero')).toBeVisible();
+    for (const [tab, id, doc] of [
+      ['list', 'file', catalog],
+      ['components', 'compFile', component],
+      ['mappings', 'mappingFile', mapping],
+    ]) {
+      await page.locator(`#tab-${tab}`).click();
+      await page.locator(`#${id}`).setInputFiles({
+        name: `${id}.json`,
+        mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify(doc)),
+      });
+      await expect(page.locator('.wrap > aside')).toBeVisible();
+    }
     for (const current of [...panels, ...panels.toReversed()]) {
       await page.locator(`#tab-${current.tab}`).click();
       for (const section of ['upload', 'filters']) {
