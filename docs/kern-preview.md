@@ -41,6 +41,29 @@ Ein lokaler HTTP-Server ist wegen der ES-Module erforderlich. `index.html` direk
 als Datei zu öffnen wird nicht unterstützt. Für einen gebauten Stand:
 `npm run build` und anschließend `npm run preview` (Port 4173).
 
+## Seitenleisten prüfen
+
+Für die Abnahme den Release-Build verwenden:
+
+```sh
+npm run build:release
+npm run preview -- --outDir dist-release --port 5196 --strictPort
+```
+
+Die Testversion ist anschließend unter
+[localhost:5196](http://127.0.0.1:5196/Stand-der-Technik-Viewer/) auf demselben Rechner erreichbar.
+Die veröffentlichte GitHub-Pages-Seite bleibt davon unberührt. Für eine Prüfung auf
+Windows diese Befehle in einem Checkout des Feature-Branches auf dem Windows-Rechner
+mit Node.js 24 und installierten Abhängigkeiten ausführen.
+
+In Firefox nacheinander Kataloge, Komponentendefinitionen und Mappings öffnen,
+„Dateiupload“ und „Inhalte filtern“ mehrfach auf- und zuklappen sowie das Fenster
+verkleinern und wieder maximieren. Nach einem Dateiimport, einer Suche und dem
+Zurücksetzen der Filter muss nur die Seitenleiste des aktiven Bereichs sichtbar
+bleiben. Uploadfelder müssen innerhalb ihres geöffneten Abschnitts liegen;
+bei geschlossenem Abschnitt dürfen sie auch per Tab nicht erreichbar sein.
+Zusätzlich mit 125 % und 150 % Browserzoom und nach Neuladen prüfen.
+
 ## BundesSans nachreichen
 
 Ein geeigneter, zur Web-Auslieferung freigegebener BundesSans-Satz liegt dem

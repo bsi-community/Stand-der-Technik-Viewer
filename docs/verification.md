@@ -1,5 +1,164 @@
 # Prüfstände und historische Nachweise
 
+## Wiederherstellung des nachgewiesenen Windows-Fehlerbilds – 1. Dezember 2026
+
+Ausgangsstand dieses Folgeschritts: `aeb75db` auf
+`codex/sidebar-layout-stability`. Die nachträglich übermittelte Datei
+`Stand der Technik-Viewer.htm` liefert den zuvor fehlenden Strukturnachweis:
+**55 Element-IDs sind doppelt vorhanden**, darunter Komponenten-URL, Komponentensuche,
+Mapping-Panel und Startseite; außerdem existieren **zwei `main`-Bereiche**.
+Der Abschnitt ab der Komponenten-URL bis zur Startseite ist wiederholt. Seine
+schließenden Container verschieben die zweite Filtergruppe und den eigentlichen
+Katalog-Hauptinhalt aus dem ursprünglichen Arbeitsbereich. Der erste, korrekt
+initialisierte Komponentenbereich bleibt ausgeblendet; die uninitialisierte Kopie
+erscheint daneben bzw. darunter. Das erklärt die Screenshots und die Grenzen der
+ersten reinen Sichtbarkeitsabsicherung.
+
+Die Kopie enthält einen Hinweis auf das Herausfiltern aktiver Inhalte aus einer
+E-Mail. Sie ist daher kein unveränderter HTTP-Mitschnitt. Der Hinweis belegt weder,
+dass die Verdopplung durch diesen Filter entstand, noch einen Fehler im Browser
+oder Hosting. In den separat abgerufenen veröffentlichten HTML-Dateien gibt es
+diese Verdopplung nicht. Der Entstehungsweg der beschädigten Daten bleibt offen;
+die konkrete fehlerhafte Struktur und ihre Auswirkungen sind jetzt nachgewiesen.
+Die Margin-Regeln erzeugen keine HTML-Elemente und erklären diese Doppelungen nicht.
+
+Die neue Startprüfung kontrolliert die statischen IDs und die Arbeitsbereichsstruktur.
+Bei Beschädigung stellt sie den Body aus einer beim Build direkt aus `index.html`
+erzeugten, skriptfreien Vorlage wieder her. Version und Bild-URL stammen aus
+demselben Build. Erst danach starten KERN, Ereignisbindungen und Dateiimporte.
+Intaktes HTML wird nicht ersetzt. Es gibt keine laufende Überwachung/Neuladung
+und keinen zusätzlichen Netzabruf; spätere fremde DOM-Eingriffe sind nicht umfasst.
+
+Der synthetische Regressionstest bildet die nachgewiesene Verdopplung nach, ohne
+Nutzerdateien oder deren Inhalte einzuchecken. Vor der Korrektur scheiterten alle
+drei beschädigten Fälle in Chromium/Firefox/WebKit an den zwei Hauptbereichen;
+die drei intakten Kontrollen bestanden. Nach der Korrektur bestehen alle sechs.
+Der Test prüft zusätzlich Uploads aller drei Modelle, Suche/Reset, Bildladen,
+richtige Bereichstrennung und schmale Darstellung.
+
+Zusätzlich wurde die tatsächlich übermittelte HTML-Datei lokal mit dem passenden
+Stylesheet als Ausgangsbild gerendert und separat mit dem korrigierten Startcode
+geladen. Chromium, Firefox 155, WebKit und der unveränderte Firefox **153.7.0 ESR**
+zeigten vorher jeweils zwei Hauptbereiche/Komponentenfelder und nachher jeweils
+einen korrekt eingeordneten Bereich ohne sichtbare fremde Filter. Anschließend
+wurden jeweils 899 Anforderungen des vorhandenen BSI-Kernels geladen; auch bei
+375 Pixeln trat kein horizontaler Seitenüberlauf auf. Desktop-Vorher-/Nachherbilder
+wurden visuell geprüft. Diese Browser liefen unter macOS; eine Ausführung auf
+dem ursprünglichen Windows-Gerät wurde damit nicht behauptet.
+
+Erfolgreicher vollständiger Prüfstand (Node.js 24.22.3, macOS):
+
+- ESLint, Prettier, TypeScript und alle 79 Unit-/Architekturtests.
+- 414 reguläre Browsertests in Chromium, Firefox und WebKit, einschließlich Druck.
+- 39 Release-Tests in diesen drei Browsern.
+- Zusätzlich 135 End-to-End- und 13 Release-Tests in Firefox 153.7.0 ESR.
+- Beide Builds, Artefakt-/Release-Isolationsprüfungen und alle zehn unveränderten
+  Legacy-Bildvergleiche; keine Referenzen aktualisiert.
+- `git diff --check` und lokale Dokumentationslinks.
+
+Die drei Drucksimulationen wurden nur im zusätzlichen ESR-Lauf ausgeschlossen,
+weil der BiDi-Treiber das Druckmedium nicht umschaltet (siehe vorheriger Befund).
+Sie bleiben unverändert Teil der bestandenen regulären Browser-Suite. Die
+öffentliche Seite wird erst nach Push, PR, Merge und erfolgreichem Pages-Deployment
+aktualisiert. Nach der Veröffentlichung bleibt eine Abnahme auf dem betroffenen
+Windows-Gerät sinnvoll; die Wiederherstellung der gelieferten Struktur ist lokal
+nachgewiesen.
+
+## Nachprüfung fremder Komponentenfilter – 1. Dezember 2026
+
+Nach den zusätzlichen Screenshots wurde die Prüfung auf die vollständige
+HTML-Zuordnung erweitert. Die Rückmeldung nennt Firefox **153.7.0 ESR** unter
+Windows 11, die normale öffentliche Adresse ohne Query-Parameter und denselben
+Fehler auch in einem privaten Fenster. Ein ausschließlich alter Profilzustand
+ist damit keine ausreichende Erklärung.
+
+Die aktuell veröffentlichten HTML-Abrufe mit und ohne Komprimierung waren
+byteidentisch. Direkte Prüfungen der öffentlichen Seite in Chromium, Playwright-
+Firefox 155 und dem separat von Mozilla geladenen Firefox 153.7.0 ESR ergaben
+je drei korrekt eingeordnete Seitenleisten, sechs korrekt eingeordnete Abschnitte,
+keine doppelten IDs und keine sichtbaren Komponentenfelder in der Katalogansicht.
+Der ESR-Vergleich wurde unter **macOS**, nicht Windows ausgeführt. Zwölf Besuche/
+Neuladevorgänge mit aktiviertem HTTP-Cache, deutscher Sprache und einer Windows-
+Browserkennung sowie 48 Bereichswechsel reproduzierten den Fehler ebenfalls nicht.
+Eine Browserkennung emuliert kein Betriebssystem.
+
+Der neue Test `sidebar-structure.spec.js` prüft die Struktur vor und nach dem
+Anwendungsstart, eindeutige IDs, korrekt zugeordnete Felder, genau eine sichtbare
+Filterüberschrift und ausgeblendete Nachfahren sämtlicher inaktiver Seitenleisten.
+Auf dem bisherigen Fixstand `3a89524` erfolgreich:
+
+- ESLint, Prettier, TypeScript und alle 79 Unit-/Architekturtests.
+- Beide Builds und die Artefakt-/Release-Isolationsprüfungen.
+- 33 Release-Tests in Chromium, Firefox und WebKit.
+- Zusätzlich alle elf Release-Tests und 135 von 138 End-to-End-Abläufen in der
+  unveränderten Firefox-153.7.0-ESR-Version über den BiDi-Treiber.
+
+Die drei übrigen ESR-Abläufe betreffen ausschließlich die Druckansicht. Die
+Treiberimplementierung von `updateEmulateMedia()` ist leer; ein isolierter Test
+bestätigt, dass nach `emulateMedia({media: 'print'})` weiterhin das Bildschirmmedium
+aktiv bleibt. Diese drei Ergebnisse sind keine Druckabnahme für ESR. Die regulären
+Drucktests im Playwright-Browser waren im vorausgehenden vollständigen Lauf erfolgreich.
+
+Die früheren Margin-/Einrückungsregeln adressieren Anforderungskarten und
+Praktik-/Themenüberschriften, keine der Seitenleisten oder ihre Filter. Ein kausaler
+Zusammenhang mit dem Screenshot wurde nicht nachgewiesen. Die erste Korrektur
+sichert die Sichtbarkeit inaktiver Panels ab, ist aber weiterhin **kein gesicherter
+Nachweis für die Behebung des vollständigen Windows-Fehlerbilds**. Zur weiteren
+Eingrenzung wird die tatsächliche Elementzuordnung aus dem fehlerhaften Fenster
+benötigt; daraus lässt sich eine veränderte HTML-Struktur von einem Darstellungsfehler
+bei korrekter Struktur unterscheiden. Bis dahin wird kein weiterer vermuteter
+Produktionsfehler als behoben dokumentiert.
+
+## Seitenleisten-Stabilisierung – 1. Dezember 2026
+
+Ausgangsstand: `origin/main` bei `6414686` (PR #31). Feature-Branch:
+`codex/sidebar-layout-stability`. Anlass: ausgeblendete Komponentenfelder erscheinen
+laut Fehlerbericht in Firefox unter Windows 11 rechts neben der Katalog-Seitenleiste
+auf der veröffentlichten GitHub-Pages-Seite.
+
+Die ausgelieferte HTML-Datei entsprach beim Vergleich bytegenau dem aus diesem
+Main-Stand gebauten Release. Der vollständige Screenshot-Zustand ließ sich lokal
+nicht reproduzieren. Reproduzierbar war dagegen eine Sichtbarkeitslücke beim Start:
+Ohne das noch ausstehende Stylesheet oder Anwendungsskript waren die inaktiven
+Seitenleisten sichtbar. Die sechs entsprechenden Tests (zwei Verzögerungen in
+drei Browsern) schlugen vor der Änderung fehl und bestehen danach. Native
+`hidden`-Attribute, synchronisierte Navigation, explizit ausgeblendete geschlossene
+Abschnitte und ein einfacher vertikaler Seitenleistenfluss sichern diese Grenzen ab.
+
+Erfolgreich geprüft unter macOS mit Node.js 24.22.3 und den festgelegten Paketversionen:
+
+- ESLint, vollständige Prettier-Prüfung und TypeScript-Prüfung.
+- 79 Unit-/Architekturtests in 10 Dateien.
+- 414 Browsertests in Chromium, Firefox und WebKit, darunter 15 neue Fälle für
+  Seitenleisten, Uploads, Filter, Tastatur, Ansichtswechsel, schmale Fenster,
+  Skalierungsfaktoren 1,25/1,5, Ersatzschriften und einen Katalog mit 1001 Controls.
+- 30 Release-Tests in den drei Browsern, darunter neun Fälle mit verzögertem Laden
+  von Stylesheet, Skript oder Schrift.
+- Entwicklungs- und Release-Build samt Artefakt- und Release-Isolationsprüfung.
+- Alle zehn Legacy-Bildvergleiche pixelidentisch; keine Referenzen geändert.
+- `git diff --check` und lokale Dokumentationslinks.
+
+Zusätzlich wurde der vorhandene `BSI-Stand-der-Technik-Kernel-G0-catalog.json`
+mit 899 Anforderungen im fertigen Release-Build in allen drei Browsern geladen.
+Fünf Durchläufe mit Bereichswechseln, Öffnen/Schließen und Fensterwechseln zwischen
+600 und 1895 Pixeln erzeugten keine Browser-Laufzeitfehler oder sichtbaren
+inaktiven Seitenleisten. Desktop- und schmale Firefox-Aufnahmen wurden visuell geprüft.
+
+Im ersten vollständigen Lauf scheiterten zwei bestehende Chromium-Hierarchietests,
+weil ihr `locator.all()` vor Abschluss des asynchronen Dateiimports ausgeführt
+werden konnte. Die Tests warten jetzt auf die gerenderten Anforderungen bzw. die
+ungegliederte Ansicht. Danach bestand der vollständige Lauf ohne Wiederholungen.
+Die Änderung betrifft die Testsynchronisation; kein Anwendungscode zur Hierarchie
+oder Druckdarstellung wurde angepasst.
+
+Die lokale Vorschau und Schritte für eine Windows-Prüfung stehen in
+[kern-preview.md](kern-preview.md#seitenleisten-prüfen). Der genaue Auslöser des
+ursprünglichen Windows-Zustands ist nicht abschließend nachgewiesen; die Abnahme
+auf dem betroffenen Gerät bleibt offen. Browserkontexte mit verändertem
+Skalierungsfaktor ersetzen weder Windows noch echten Browserzoom. Die bestehende
+öffentliche Seite wurde nicht verändert; Push, PR und Veröffentlichung folgen
+separat durch den Nutzer.
+
 ## Katalogfilter und Hierarchielayout – 1. Dezember 2026
 
 Ausgangsstand: `origin/main` bei `21da432` (PR #23). Feature-Branch:

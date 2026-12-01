@@ -1,8 +1,10 @@
 import { prepareKernPresentation } from './app/kern-presentation.js';
 import { startViewer } from './app/bootstrap.js';
+import { ensureViewerShell } from './app/shell-integrity.js';
 // Wait for the release guard before loading any document or comparison data.
 Promise.resolve(window.__viewerReady).then(async (ready) => {
   if (ready === false) return;
+  ensureViewerShell();
   const params = new URLSearchParams(location.search);
   const comparison = import.meta.env.VIEWER_COMPARISON;
   const kern = !comparison || params.get('design') !== 'legacy';

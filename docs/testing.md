@@ -157,3 +157,39 @@ bei 1440, 820, 375 und 320 Pixeln. Ein 24 Ebenen tiefer Katalog mit langer ID
 sichert die verfügbare Lesebreite ab; eine Druckkopie erhält die Hierarchie und
 lässt die Aufklappzustände im Arbeitsbereich unverändert. Der Druckdialog wird
 ersetzt. Synthetische Fixtures und Screenshots bleiben getrennt von Echtdaten.
+
+## Seitenleisten bei verzögertem Start und erneutem Layout
+
+`sidebar-startup.spec.js` hält Stylesheets, Anwendungsskripte oder Schriftdateien
+zurück. Auch vor dem fertigen Start müssen die inaktiven Seitenleisten und ihre
+Eingabefelder verborgen sein. Nach Freigabe werden beide Arbeitsbereiche bedient.
+`sidebar-layout.spec.js` prüft alle drei Arbeitsbereiche, unabhängiges Aufklappen,
+Tastaturfokus, erhaltene Eingaben, wiederholte Ansichtswechsel, Scrollen und
+Fensterbreiten von 320 bis 1895 Pixeln einschließlich beider Seiten des
+800-Pixel-Umbruchs. Messungen verlangen Eingabefelder innerhalb der Seitenleiste,
+getrennte Inhalts-/Seitenleistenflächen und fehlenden horizontalen Überlauf.
+Ein synthetischer Katalog mit 1001 Controls und Aktualisierungen anderer Modelle
+prüft das Verhalten bei größerem Inhalt. Zusätzliche Browserkontexte mit
+Skalierungsfaktoren 1,25 und 1,5 sowie blockierten Webfonts prüfen Ersatzschriften
+und Layoutgrenzen. Die Tests laufen in Chromium, Firefox und WebKit. Diese
+Kontexte ersetzen keinen Test auf einer echten Windows-11-Installation.
+
+Die ergänzende Release-Prüfung `sidebar-structure.spec.js` hält das Anwendungsskript
+zurück und kontrolliert die geparste HTML-Struktur vor und nach der Initialisierung:
+IDs sind eindeutig, alle sechs Upload-/Filterabschnitte liegen in ihren drei
+Seitenleisten, die Seitenleisten gehören zum `aside` und `main` bleibt daneben im
+Arbeitsbereich. Nach Bereichswechseln darf genau eine Überschrift „Inhalte filtern“
+sichtbar sein; auch sämtliche Nachfahren inaktiver Seitenleisten müssen ohne
+Layoutfläche bleiben. Dies erfasst insbesondere fremde Komponentenfilter in der
+Katalogansicht und aus ihrem Container geratene Abschnitte.
+
+`sidebar-recovery.spec.js` bildet die aus einer Windows-Fehlerkopie nachgewiesene
+Verdopplung mit rein synthetischem Markup nach: Der Abschnitt ab der Komponenten-URL
+bis zum ersten Startseiten-Container wird ein zweites Mal eingesetzt. Dadurch
+entstehen doppelte Komponenten-/Mapping-IDs, frei stehende Filter und zwei
+Hauptbereiche. Der Test verlangt nach dem Start genau einen vollständigen
+Arbeitsbereich, richtige Bereichstrennung, funktionierende Uploads aller drei
+Modelle, Katalogsuche/Reset, ein geladenes Markenbild und schmale Darstellung.
+Ein identischer Test mit intaktem HTML verlangt ausdrücklich, dass keine
+Wiederherstellung ausgelöst wird. Die übermittelte Nutzerdatei wird nicht als
+Fixture eingecheckt.

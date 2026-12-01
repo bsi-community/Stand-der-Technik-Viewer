@@ -15,6 +15,29 @@ Der ursprüngliche Architekturumbau aus dem Ein-Datei-Viewer und seine damaligen
 Grenzen sind in [ADR 0002](adr/0002-modular-static-viewer.md) dokumentiert; die
 anschließende UI-Entscheidung in [ADR 0003](adr/0003-kern-ui.md).
 
+## Integrität der Startoberfläche
+
+Nach der Versionsprüfung und vor KERN-Aufbereitung, Ereignisbindungen und Dateiimporten
+prüft `app/shell-integrity.js` die statischen Element-IDs und die Struktur von
+Arbeitsbereich, Seitenleisten und Hauptinhalt. Doppelte IDs, wiederholte
+Seitenleisten oder ein aus dem Arbeitsbereich geratener zweiter Hauptbereich
+führen zu einer einmaligen Wiederherstellung des Body-Inhalts.
+
+Die Ersatzstruktur wird beim Build direkt aus `index.html` erzeugt und mit derselben
+Anwendung ausgeliefert; es gibt keine zweite handgepflegte HTML-Vorlage und keinen
+zusätzlichen Netzwerkabruf. Skripte und Kommentare werden aus der Vorlage entfernt,
+Version und gehashtes Markenbild stammen aus dem Build. Ein inertes `template`
+bereitet die Vorlage vor, bevor sie in das Dokument übernommen wird. Unbeschädigte
+Startseiten behalten ihre vorhandenen DOM-Knoten. Die Prüfung läuft ausschließlich
+beim Start, niemals als Beobachter einer laufenden Sitzung; hochgeladene Dokumente,
+Filterwerte und geöffnete Dialoge werden dadurch nicht zurückgesetzt.
+
+Dies stellt eine konkret nachgewiesene beschädigte HTML-Struktur wieder her; es
+identifiziert oder repariert keine vorgeschalteten Browser-, Proxy- oder
+Übertragungsfehler. Ein späterer Eingriff fremder Software in eine bereits laufende
+Seite ist davon nicht abgedeckt. Bei Änderungen an `index.html` den lokalen
+Vite-Entwicklungsserver neu starten, damit auch die gebündelte Ersatzvorlage aktuell ist.
+
 ## Zuständigkeiten
 
 | Bereich          | Verantwortung                                                                    | Nicht dort ablegen                      |

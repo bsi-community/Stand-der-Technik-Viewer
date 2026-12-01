@@ -59,8 +59,14 @@ header h1 {
 [hidden] {
   display: none !important;
 }
+/* The sidebar is a single vertical flow, not another grid inside the workbench.
+   Keep native disclosure contents out of layout while closed, including their
+   nested grids, rather than relying solely on the browser's anonymous details box. */
 .side-panel {
-  display: grid;
+  display: block;
+}
+.sidebar-section:not([open]) > .sidebar-section-body {
+  display: none;
 }
 .sidebar-section > summary {
   display: flex;

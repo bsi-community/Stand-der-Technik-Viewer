@@ -22,6 +22,8 @@ test.beforeEach(async ({ page }) => {
   await page.goto('./?primary_tab=list');
   await page.locator('#tab-list').click();
   await page.locator('#file').setInputFiles(file(catalogHierarchy));
+  // FileReader finishes asynchronously; locator.all() below does not wait for rendering.
+  await expect(page.locator('#listTab .control-card')).toHaveCount(6);
 });
 
 test('threat dropdown supports exact OR choices, combined search, reset and keyboard', async ({
@@ -128,6 +130,7 @@ for (const grouped of [true, false]) {
       doc.catalog.controls = doc.catalog.groups[0].groups[0].controls;
       delete doc.catalog.groups;
       await page.locator('#file').setInputFiles(file(doc));
+      await expect(page.locator('#listTab .practice-summary')).toHaveCount(0);
     }
     await expandGroups(page);
     for (const width of [1440, 820, 375, 320]) {

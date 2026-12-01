@@ -570,3 +570,41 @@ Die historische Legacy-Vergleichsansicht erhält diesen Filter nicht.
 Die Prüfstrategie steht in [testing.md](testing.md). Die offenen fachlichen
 Abnahmen, insbesondere Screenreader, reale Druckdialoge und BundesSans, bleiben
 von diesen Änderungen unberührt.
+
+## Stabilisierung der Seitenleisten – 1. Dezember 2026
+
+Die inaktiven Komponenten- und Mapping-Seitenleisten tragen bereits im HTML
+`hidden`. Die Navigation hält dieses Attribut und die bestehende CSS-Klasse
+synchron. Dadurch hängen Sichtbarkeit und Tastaturzugang nicht erst vom Laden
+des dynamisch eingebundenen KERN-Stylesheets ab. Geschlossene
+`sidebar-section`-Inhalte erhalten ausdrücklich `display: none`; beim Öffnen
+bleiben die vorhandenen KERN-Details und ihre Eingabefelder unverändert nutzbar.
+Der äußere Bereich jeder Seitenleiste verwendet normalen Blockfluss; das
+zweispaltige Arbeitsbereichs-Grid und die mobile Anordnung bleiben erhalten.
+
+Anlass ist ein Bericht zu ausgebrochenen Komponentenfeldern in der Katalogansicht
+unter Firefox/Windows 11. Reproduziert wurde die fehlende initiale Ausblendung bei
+verzögertem CSS-/Skriptladen, nicht der vollständige gemeldete Windows-Zustand.
+Die Änderung ist eine gezielte Absicherung dieser Layoutgrenzen. Der genaue
+Auslöser des ursprünglichen Screenshots und die Abnahme auf dem betroffenen
+Windows-Gerät bleiben zu bestätigen. Prüfungen stehen in
+[testing.md](testing.md) und [verification.md](verification.md).
+
+Die Nachprüfung mit den zusätzlichen Screenshots umfasst jetzt auch die
+HTML-Zuordnung und Eindeutigkeit aller Seitenleisten sowie Firefox 153.7.0 ESR.
+Auch dort konnte der vollständige Windows-Fehler unter macOS nicht reproduziert
+werden. Die Abnahme dieses konkreten Fehlerbilds bleibt offen; Details und
+Testtreibergrenzen stehen im aktuellen [Prüfbericht](verification.md).
+
+## Nachweis und Wiederherstellung doppelter Startstruktur – 1. Dezember 2026
+
+Die anschließend übermittelte Windows-HTML-Kopie belegt einen wiederholten
+Abschnitt ab der Komponenten-URL, doppelte Komponenten-/Mapping-IDs und zwei
+`main`-Bereiche. Das Fehlerbild ist damit reproduzierbar; eine reine Ausblendung
+des originalen Komponentenpanels kann die außerhalb liegende Kopie nicht beseitigen.
+Die Startprüfung stellt in diesem Fall die komplette ursprüngliche Oberfläche aus
+der gebündelten Vorlage wieder her, bevor KERN und die Anwendung initialisiert
+werden. KERN-Bausteine, Margins und Einrückungen bleiben fachlich unverändert.
+Der Entstehungsweg der doppelten HTML-Daten ist weiterhin nicht nachgewiesen;
+der konkrete Strukturfehler und seine Wiederherstellung sind nun testbar.
+Siehe den neuesten [Prüfbericht](verification.md).
