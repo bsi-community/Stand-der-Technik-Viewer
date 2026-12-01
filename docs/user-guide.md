@@ -221,6 +221,12 @@ Für die spätere Identifizierung des tatsächlich verwendeten Stands sollten Ma
   - Beziehungsboxen und Zielanforderung
   - Graph und Listenansicht
 
+Unteranforderungen aus verschachtelten `controls` stehen eingerückt unter ihrer
+übergeordneten Anforderung. Jede weitere Ebene erhält eine zusätzliche Einrückung;
+auf schmalen Bildschirmen wird diese platzsparend angepasst. Maßgeblich ist die
+OSCAL-Struktur, nicht die Schreibweise der ID. Die Einrückung bleibt bei Filterung
+und in der Druckansicht erhalten.
+
 ### Informationen pro Anforderung
 
 - Titel und ID
@@ -280,6 +286,16 @@ Die Anzeige ist bewusst als strukturierte Name/Wert-Darstellung umgesetzt und ni
 - Dokumentationsempfehlungen
 - Handlungswörter
 - Schutzziele
+- Elementare Gefährdungen, sobald eine Anforderung die Property `threats` enthält
+
+Der Gefährdungsfilter zerlegt beispielsweise `G 0.18, G 0.37` in zwei auswählbare
+Werte. Mehrere ausgewählte Gefährdungen sind ODER-verknüpft; Suche und andere
+Filter schränken die Treffer zusätzlich ein. „Ohne elementare Gefährdungen“ zeigt
+Anforderungen ohne eingetragenen Wert. Anfangs sind alle Werte einschließlich
+dieser Option ausgewählt. Eine leere Auswahl liefert keine Treffer. Enthält die
+Property nur leere Werte, meldet der Filter „Keine Werte“ und schränkt nichts ein.
+Beim Quellenwechsel werden Optionen und Auswahl neu aufgebaut; ohne `threats`
+wird der Filter ausgeblendet.
 
 Die Filter sind UND-verknüpft. `Filter zurücksetzen` leert das Suchfeld, setzt alle Dropdowns zurück und schließt geöffnete Filter-Dropdowns.
 

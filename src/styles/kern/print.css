@@ -21,6 +21,9 @@
     padding: 0;
     margin: 0 0 10pt;
   }
+  #viewerPrintDocument .control-card.enhancement {
+    margin-inline-start: min(var(--enh-indent), var(--enh-indent-limit));
+  }
   #viewerPrintDocument summary {
     font-size: 12pt;
     padding: 4pt 0;

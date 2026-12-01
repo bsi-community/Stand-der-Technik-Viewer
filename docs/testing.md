@@ -143,3 +143,17 @@ Tastaturbedienung, lange Titel bei 1440, 375 und 320 Pixeln sowie die vollständ
 Druckkopie ohne Änderung des Arbeitsbereichs. Auch 40 gleichnamige Parts mit
 gleichem Titel müssen getrennt erhalten bleiben. Die Fixtures sind synthetisch;
 der echte Beispielkatalog wird nicht ins Repository übernommen.
+
+## Kataloghierarchie und elementare Gefährdungen
+
+`catalog-threats.test.js` prüft das Zerlegen und Deduplizieren von `threats`,
+verschachtelte Controls mit abweichenden Anzeige-IDs, leere Werte, exakte
+ODER-Auswahl und die UND-Verknüpfung mit Suche und anderen Filtern.
+`catalog-hierarchy.spec.js` prüft Dropdown, Quellenwechsel und Entfernen,
+Zurücksetzen, Tastaturbedienung, Filterwertsuche und sichere Wertdarstellung.
+Layoutprüfungen in Chromium, Firefox und WebKit messen Accordion-Innenabstände,
+Einrückung über mehrere Ebenen, gleichbleibende rechte Kanten und Seitenüberlauf
+bei 1440, 820, 375 und 320 Pixeln. Ein 24 Ebenen tiefer Katalog mit langer ID
+sichert die verfügbare Lesebreite ab; eine Druckkopie erhält die Hierarchie und
+lässt die Aufklappzustände im Arbeitsbereich unverändert. Der Druckdialog wird
+ersetzt. Synthetische Fixtures und Screenshots bleiben getrennt von Echtdaten.

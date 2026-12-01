@@ -168,6 +168,7 @@ export function startViewer() {
 
   catalogStore.allActionwords = [];
 
+  catalogStore.allThreats = [];
   catalogStore.allSecurityTargets = [];
 
   hierarchyStore.targetHierarchyState = {
@@ -229,6 +230,8 @@ export function startViewer() {
     modalverb: $('#modalverbMS'),
     documentation: $('#documentationMS'),
     actionword: $('#actionwordMS'),
+    threat: $('#threatMS'),
+    threatMenu: $('#threatMS_menu'),
     securityTarget: $('#securityTargetMS'),
     groupMenu: $('#groupMS_menu'),
     subgroupMenu: $('#subgroupMS_menu'),

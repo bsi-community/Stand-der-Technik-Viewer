@@ -134,7 +134,7 @@ export function msUpdateSummary(detailsEl, allLabel, itemCbs) {
   if (isKern()) {
     const label = document.createElement('span');
     label.className = 'viewer-filter-label';
-    label.textContent = allLabel.replace(/^Alle[nrs]? /, '');
+    label.textContent = detailsEl.dataset.filterLabel || allLabel.replace(/^Alle[nrs]? /, '');
     const count = document.createElement('span');
     count.className = 'viewer-filter-count';
     count.textContent = itemCbs.length ? `${checked.length} / ${itemCbs.length}` : 'Keine Werte';
@@ -175,7 +175,7 @@ function prepareKernFilter(details, menu, allLabel) {
   fieldset.className = 'kern-fieldset viewer-filter-options';
   const legend = document.createElement('legend');
   legend.className = 'kern-sr-only';
-  legend.textContent = allLabel.replace(/^Alle[nrs]? /, '');
+  legend.textContent = details.dataset.filterLabel || allLabel.replace(/^Alle[nrs]? /, '');
   const rows = [...menu.querySelectorAll('.ms-item')];
   const all = rows[0];
   all.querySelector('.ms-label').textContent = 'Alle auswählen';

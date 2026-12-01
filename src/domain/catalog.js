@@ -51,6 +51,8 @@ export function parseCatalog(root, previous = createCatalogState()) {
   state.groups = [];
   state.subgroups = [];
   state.targets = [];
+  state.threats = [];
+  state.hasThreats = false;
   state.autoSelectedTargets = [];
   state.hasTargetObjectCategories = false;
   state.topics = [];
@@ -121,6 +123,15 @@ export function parseCatalog(root, previous = createCatalogState()) {
     var actionWordsArr = extractActionWords(c.props, parts);
     var securityMetadata = extractControlSecurityMetadata(c.props);
     var threatsArr = securityMetadata.threats;
+    if (
+      (Array.isArray(c.props) ? c.props : []).some(
+        (prop) =>
+          String(prop?.name || '')
+            .trim()
+            .toLowerCase() === 'threats',
+      )
+    )
+      state.hasThreats = true;
     var securityTargetSearchValues = [];
     for (var sti = 0; sti < SECURITY_TARGET_DEFINITIONS.length; sti++) {
       var securityTargetDefinition = SECURITY_TARGET_DEFINITIONS[sti];

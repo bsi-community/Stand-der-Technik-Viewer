@@ -1,5 +1,6 @@
 /** features/catalog/hierarchy-filters: see docs/architecture.md for responsibilities. */
 import { catalogStore, uiStore } from '../../app/store.js';
+import { isKern } from '../../shared/ui/kern.js';
 
 export function catalogPrimaryGroupAllLabel() {
   return catalogStore.state.catalogGroupMode === 'practices'
@@ -44,6 +45,11 @@ export function syncCatalogHierarchyFilterVisibility() {
   }
   if (uiStore.els.filterCount) {
     uiStore.els.filterCount.textContent =
-      'Suche und ' + (9 + (showPrimary ? 1 : 0) + (showSecondary ? 1 : 0)) + ' Filter';
+      'Suche und ' +
+      (9 +
+        (showPrimary ? 1 : 0) +
+        (showSecondary ? 1 : 0) +
+        (isKern() && catalogStore.state.hasThreats ? 1 : 0)) +
+      ' Filter';
   }
 }

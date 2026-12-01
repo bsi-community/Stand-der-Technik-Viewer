@@ -73,6 +73,8 @@ export function createCatalogState() {
     modalverbs: [],
     documentations: [],
     actionwords: [],
+    threats: [],
+    hasThreats: false,
     securityTargets: [],
     topics: [],
     topicById: new ObjMap(),

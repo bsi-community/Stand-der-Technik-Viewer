@@ -56,6 +56,11 @@ export function isFilterActive() {
     catalogStore.state.securityTargets.length !== catalogStore.allSecurityTargets.length
   )
     return true;
+  if (
+    catalogStore.allThreats.length &&
+    catalogStore.state.threats.length !== catalogStore.allThreats.length + 1
+  )
+    return true;
   return false;
 }
 
@@ -229,6 +234,20 @@ export function matches(c) {
       }
     }
     if (!matchesSecurityTarget) return false;
+  }
+
+  // OR within the threat selection; AND with every other filter and the search.
+  if (
+    catalogStore.allThreats.length &&
+    catalogStore.state.threats.length !== catalogStore.allThreats.length + 1
+  ) {
+    const threats = c.threatsArr || [];
+    if (
+      !catalogStore.state.threats.some((value) =>
+        value === '__nothreats__' ? threats.length === 0 : threats.includes(value),
+      )
+    )
+      return false;
   }
 
   // Freitextsuche
