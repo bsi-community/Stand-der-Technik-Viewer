@@ -39,6 +39,7 @@ export function RefreshViews() {
     uiStore.els.securityTarget,
     uiStore.els.securityTargetMenu,
   );
+  catalogStore.state.threats = msGetSelected(uiStore.els.threat, uiStore.els.threatMenu);
   if (!isFilterActive()) {
     catalogStore.state.openTopics = {};
     catalogStore.state.openPractices = {};

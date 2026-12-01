@@ -13,6 +13,7 @@ export const catalogStore = {
   allModalverbs: undefined,
   allDocumentations: undefined,
   allActionwords: undefined,
+  allThreats: [],
   allSecurityTargets: undefined,
   _searchDebounceTimer: undefined,
 };

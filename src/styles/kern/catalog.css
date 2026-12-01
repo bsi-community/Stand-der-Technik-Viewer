@@ -180,3 +180,37 @@ summary {
 .catalog-part > summary > strong {
   min-width: 0;
 }
+
+/* Keep both the ID highlight and disclosure icon inside the accordion border.
+   These classes also occur on component owners, which use native KERN headers. */
+.practice-group:not(.viewer-details) > .practice-summary,
+.topic-group:not(.viewer-details) > .topic-summary {
+  padding: 16px 48px 16px 16px;
+  overflow-wrap: anywhere;
+}
+.practice-group:not(.viewer-details) > .practice-summary::after,
+.topic-group:not(.viewer-details) > .topic-summary::after {
+  right: 16px;
+  top: 16px;
+  color: var(--dim);
+}
+.practice-title,
+.topic-title {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.card.control-card.enhancement {
+  margin-inline-start: min(var(--enh-indent), var(--enh-indent-limit));
+  min-width: 0;
+  border-inline-start: 3px solid var(--muted);
+}
+.control-summary-id {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .card.control-card.enhancement {
+    margin-inline-start: min(var(--enh-indent-mobile), var(--enh-indent-limit));
+  }
+}

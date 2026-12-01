@@ -1,5 +1,39 @@
 # Prüfstände und historische Nachweise
 
+## Katalogfilter und Hierarchielayout – 1. Dezember 2026
+
+Ausgangsstand: `origin/main` bei `21da432` (PR #23). Feature-Branch:
+`codex/catalog-threats-and-hierarchy`. Geprüft wurden Accordion-Abstände,
+mehrstufige Einrückungen und der neue Filter für elementare Gefährdungen.
+
+Lokal unter macOS mit Node.js 24.22.3 und den festgelegten Paketversionen erfolgreich:
+
+- ESLint, vollständige Prettier-Prüfung und TypeScript-Prüfung.
+- 79 Unit-/Architekturtests in 10 Dateien, darunter drei neue Gefährdungsfälle.
+- 399 Browsertests in Chromium, Firefox und WebKit, darunter 24 neue Fälle für
+  Filter, Quellenwechsel, Entfernen, Zurücksetzen, Tastatur, lange Inhalte,
+  Einrückung bis 24 Unterebenen, schmale Ansichten und Druckkopie.
+- Entwicklungs- und Release-Build samt Artefakt- und Release-Isolationsprüfung.
+- Alle zehn Legacy-Bildvergleiche pixelidentisch; keine Referenzen geändert.
+- 21 Release-Tests in den drei Browsern.
+- `git diff --check` sowie lokale Dokumentationslinks.
+
+Zusätzlich wurden die lokal vorhandenen Echtdaten `BSI-Stand-der-Technik-Kernel-G0-catalog.json`
+(899 Anforderungen) und `wlan-catalog.json` (23 Anforderungen) im Release-Build
+in allen drei Browsern geladen. `G 0.18` liefert jeweils die unabhängig aus den
+Quelldaten ermittelten 386 beziehungsweise 13 Treffer. Die Hierarchie
+`BES.2.1` → `BES.2.1.4` → `BES.2.1.4.1` wurde bei 1440, 375 und 320 Pixeln
+auf zunehmende Einrückung und fehlenden horizontalen Seitenüberlauf geprüft.
+Es traten keine JavaScript-Seitenfehler auf. Desktop- und Mobil-Screenshots der
+synthetischen Hierarchie sowie die Desktopdarstellung des echten BES.2-Bereichs
+wurden zusätzlich visuell kontrolliert.
+
+Prüfprotokolle und Screenshots liegen lokal im ignorierten Verzeichnis
+`test-results/catalog-adjustments/`; Echtdaten sind nicht Bestandteil der Fixtures.
+Die regulären Prüfungen liefen mit synthetischen Netzwerkantworten. Der Drucktest
+ersetzt `window.print`; ein echter Betriebssystem-Druckdialog, Screenreader-Abnahme,
+Linux-CI und ein erneutes öffentliches Deployment sind damit nicht nachgewiesen.
+
 ## PR #23: Abbruch beim Linux-Browsersetup – 27. Oktober 2026
 
 Die beiden Läufe für `f134bc9` endeten am unveränderten 20-Minuten-Joblimit:

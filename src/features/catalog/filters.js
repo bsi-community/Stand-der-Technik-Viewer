@@ -11,6 +11,7 @@ import {
 } from './hierarchy-filters.js';
 import { splitMulti, uniqueList } from '../../shared/collections.js';
 import { msSetItems } from '../../shared/ui/multiselect.js';
+import { isKern } from '../../shared/ui/kern.js';
 
 export function renderFilters() {
   var groupsRaw = [],
@@ -186,6 +187,23 @@ export function renderFilters() {
     'Alle Schutzziele',
     securityTargetOptions,
   );
+  // The historical comparison UI remains frozen; this filter belongs to KERN.
+  catalogStore.allThreats = isKern()
+    ? uniqueList(catalogStore.state.controls.flatMap((control) => control.threatsArr || [])).sort(
+        (a, b) => a.localeCompare(b, 'de', { numeric: true }),
+      )
+    : [];
+  const threatOptions = catalogStore.allThreats.map((value) => ({ value, label: value }));
+  if (threatOptions.length)
+    threatOptions.push({ value: '__nothreats__', label: 'Ohne elementare Gefährdungen' });
+  msSetItems(
+    uiStore.els.threat,
+    uiStore.els.threatMenu,
+    'Alle elementaren Gefährdungen',
+    threatOptions,
+  );
+  uiStore.els.threat.hidden = !isKern() || !catalogStore.state.hasThreats;
+  if (uiStore.els.threat.hidden) uiStore.els.threat.open = false;
   bindResetButton();
   bindExportButton();
 }

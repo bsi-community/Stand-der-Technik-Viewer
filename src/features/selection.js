@@ -138,6 +138,22 @@ export function collectCatalogActiveFilterChips() {
           : 'keine Auswahl'),
     );
   }
+  if (
+    catalogStore.allThreats.length &&
+    catalogStore.state.threats.length !== catalogStore.allThreats.length + 1
+  ) {
+    chips.push(
+      'Elementare Gefährdungen: ' +
+        (catalogStore.state.threats.length
+          ? formatChipValues(
+              catalogStore.state.threats.map((value) =>
+                value === '__nothreats__' ? 'Ohne elementare Gefährdungen' : value,
+              ),
+              3,
+            )
+          : 'keine Auswahl'),
+    );
+  }
   return chips;
 }
 

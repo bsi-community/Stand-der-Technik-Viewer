@@ -552,3 +552,21 @@ offene manuelle Abnahmen bleiben unverändert.
 Die Implementierung richtet sich nach den mitgelieferten SCSS-Quellen von
 `@kern-ux/native@2.8.2`, insbesondere Button, Input, Checkbox/Check, Fieldset,
 Details und Description List. Ein Versionswechsel ist nicht Teil dieses Schritts.
+
+## Katalogkorrekturen – 1. Dezember 2026
+
+Praktik- und Themenköpfe erhalten Innenabstände und einen reservierten Bereich
+für das Aufklappsymbol. Unteranforderungen nutzen wieder die im Modell vorhandene
+OSCAL-Tiefe; die Einrückung wächst auf jeder Ebene und begrenzt ihren Anteil an
+der verfügbaren Breite. Lange IDs und Titel können umbrechen. Die Änderungen
+gelten auch für die Katalog-Druckkopie. Native Komponenten-Accordions behalten
+ihre KERN-Kopfgestaltung.
+
+Der zusätzliche KERN-Filter „Elementare Gefährdungen“ verwendet die vorhandenen
+Mehrfachauswahl-Bausteine einschließlich Tastaturbedienung, Filterwertsuche,
+Auswahlzähler und Zurücksetzen. Er erscheint bei `threats` im aktiven Katalog.
+Die historische Legacy-Vergleichsansicht erhält diesen Filter nicht.
+
+Die Prüfstrategie steht in [testing.md](testing.md). Die offenen fachlichen
+Abnahmen, insbesondere Screenreader, reale Druckdialoge und BundesSans, bleiben
+von diesen Änderungen unberührt.

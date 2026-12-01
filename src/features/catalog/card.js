@@ -23,6 +23,11 @@ export function renderCard(c) {
   if (c && c.enhDepth && c.enhDepth > 0) {
     div.classList.add('enhancement');
     div.style.setProperty('--enh-indent', c.enhDepth * 1.35 + 'rem');
+    if (isKern()) {
+      // A growing, bounded share leaves readable space even for very deep trees.
+      div.style.setProperty('--enh-indent-limit', (40 * c.enhDepth) / (c.enhDepth + 4) + '%');
+      div.style.setProperty('--enh-indent-mobile', c.enhDepth * 0.75 + 'rem');
+    }
   }
   div.open =
     uiStore.uiState.catalogExpandOverride === true

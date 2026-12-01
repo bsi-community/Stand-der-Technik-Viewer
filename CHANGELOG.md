@@ -8,6 +8,8 @@ Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1
 
 ### Hinzugefügt
 
+- Katalogfilter „Elementare Gefährdungen“ für `threats` mit Mehrfachauswahl, Option für Anforderungen ohne Zuordnung, Filterwertsuche und gemeinsamem Zurücksetzen. Sichtbarkeit und Werte folgen dem aktiven Katalog.
+
 - Sichtbarer Titel der geladenen Komponentendefinition oberhalb der Metadaten, analog zum Katalogtitel und beim Quellenwechsel aktualisiert.
 
 - Automatisches Nachladen referenzierter öffentlicher Kataloge beim Datei-, URL- und Repositoryimport von Komponenten und Mappings. Priorität: Document-ID, exakter Repositorypfad, exakter Titel. Mehrfachreferenzen und bereits geladene Kataloge werden berücksichtigt; explizite IDs verhindern Verwechslungen zwischen gleichnamigen Controls.
@@ -17,6 +19,9 @@ Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1
 - Mapping-Repositoryauswahl unter Dateiupload und als dritte Option im leeren Arbeitsbereich. JSON-Dateien aus `control_layer/Mappings/` einschließlich Themen-Unterordnern werden bei jedem Start frisch ermittelt; Metadaten-Cache, Lade-, Leer- und Fehlerzustände entsprechen den anderen Modellen.
 
 ### Behoben
+
+- Praktik- und Themen-Accordions besitzen seitliche Innenabstände und reservierten Platz für das Aufklappsymbol; ID-Hervorhebungen, lange Titel und UUIDs bleiben innerhalb des Rahmens.
+- Unteranforderungen werden in KERN wieder entsprechend ihrer OSCAL-Verschachtelung eingerückt, einschließlich weiterer Unterebenen, ungegliederter Kataloge und Druckansicht. Die responsive Einrückung lässt auch bei großer Tiefe Platz für lesbare Inhalte.
 
 - CI-Zeitüberschreitungen durch langsame Downloads der Linux-Browserabhängigkeiten behoben: Der Prüfjob verwendet ein fest versioniertes offizielles Playwright-Containerimage mit vorinstallierten Browsern und Systembibliotheken. Alle bisherigen Prüfungen und das 20-Minuten-Limit bleiben erhalten.
 

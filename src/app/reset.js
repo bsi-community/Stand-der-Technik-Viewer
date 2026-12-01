@@ -70,6 +70,8 @@ export function clearCatalogUI() {
   catalogStore.state.modalverbs = [];
   catalogStore.state.documentations = [];
   catalogStore.state.actionwords = [];
+  catalogStore.state.threats = [];
+  catalogStore.state.hasThreats = false;
   catalogStore.state.securityTargets = [];
   catalogStore.state.topics = [];
   catalogStore.state.topicById = new ObjMap();
@@ -103,6 +105,12 @@ export function clearCatalogUI() {
   catalogStore.allModalverbs = [];
   catalogStore.allDocumentations = [];
   catalogStore.allActionwords = [];
+  catalogStore.allThreats = [];
+  if (uiStore.els.threat) {
+    uiStore.els.threat.hidden = true;
+    uiStore.els.threat.open = false;
+    uiStore.els.threatMenu.replaceChildren();
+  }
   catalogStore.allSecurityTargets = [];
   hierarchyStore.targetHierarchyActivationToken++;
   resetTargetHierarchyDetails();
@@ -227,6 +235,7 @@ export function resetAllFilters() {
     );
     checkAll(uiStore.els.actionwordMenu, uiStore.els.actionword, 'Alle Handlungswörter');
     checkAll(uiStore.els.securityTargetMenu, uiStore.els.securityTarget, 'Alle Schutzziele');
+    checkAll(uiStore.els.threatMenu, uiStore.els.threat, 'Alle elementaren Gefährdungen');
     var openDropdowns = document.querySelectorAll('details.ms[open]');
     for (var od = 0; od < openDropdowns.length; od++) {
       openDropdowns[od].open = false;
