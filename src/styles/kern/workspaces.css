@@ -112,3 +112,13 @@
   font-size: 13px;
   font-weight: 400;
 }
+
+/* An unloaded workspace uses the full centered content area; the upload options
+   remain the only entry point until this workspace owns a loaded document. */
+.empty-workspace .wrap {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1184px;
+}
+.empty-workspace #viewSummary {
+  display: none;
+}

@@ -20,6 +20,24 @@ Zusätzlich:
 
 `npm run check` führt die regulären Qualitätsprüfungen bis einschließlich Browsertests aus. Der Baselinevergleich ist zusätzlich verpflichtend und läuft in CI nach `npm run check`. Er prüft ausdrücklich die Legacy-Ansicht (`?design=legacy`), nicht das aktuelle KERN-Design. KERN-Änderungen rechtfertigen deshalb keine Anpassung der Legacy-Referenz. Nur gezielte Änderungen am Legacy-Verhalten oder seinen Abhängigkeiten erfordern eine separat geprüfte Aktualisierung. Testreports und Screenshots liegen ausschließlich in ignorierten Ausgabeverzeichnissen.
 
+## Leere Arbeitsbereiche
+
+`tests/e2e/empty-workspaces.spec.js` prüft alle drei Modelle in Chromium, Firefox
+und WebKit: zentrierte Uploadoptionen ohne Seitenmenü bei 320 bis 1895 CSS-Pixeln,
+Import über Tastatur-Dateiauswahl, Drag-and-drop und URL, Fehler und Wiederherstellung,
+mehrere Quellen, Wechsel zu einem unbelegten Bereich, Suche ohne
+Treffer, Dokumente ohne Datensätze sowie Entfernen der letzten Quelle aus einem
+Diagramm mit anschließendem Tastaturfokus im Uploadbereich. Die bestehenden
+Seitenleisten- und Releaseprüfungen laden vor der Bedienung des Menüs ein Dokument.
+Die statischen Strukturprüfungen vor dem Anwendungsstart bleiben erhalten.
+Die Zentrierungsprüfung verwendet das Layoutrechteck von `document.documentElement`
+(`getBoundingClientRect()`). KERN reserviert mit `scrollbar-gutter: stable` Platz;
+Chromium kann diesen in `innerWidth` und `clientWidth` weiterhin mitzählen. Das
+Layoutrechteck entspricht dagegen der tatsächlich verfügbaren Inhaltsfläche.
+Seitenüberlauf wird separat mit `scrollWidth - clientWidth` geprüft.
+Die Toleranzen bleiben unter zwei CSS-Pixeln für die Zentrierung bzw. höchstens
+einem Pixel für Überlauf.
+
 ## Regression und Testdaten
 
 Die synthetischen Fixtures decken unter anderem verschachtelte Controls, Labels/Original-IDs, Parameterwerte, Capabilities, implementierte Anforderungen, Konfigurationsbefehle, partielle Mappings und nicht vollständig auflösbare Gap-Selektoren ab. Externe API-Antworten werden in den regulären Tests ersetzt: Die Tests sollen Anwendungsfehler erkennen und nicht von einer temporären GitHub-Störung abhängen.

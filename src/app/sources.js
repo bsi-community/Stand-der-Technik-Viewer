@@ -67,6 +67,7 @@ export function activateComponentSource(index) {
   processComponentDefinition(source.json);
   renderComponentFilters();
   refreshComponentViews();
+  updateVisualizationContext();
   hideMsg();
 }
 
@@ -80,6 +81,7 @@ export function activateMappingSource(index) {
   processMappingCollection(source.json);
   renderMappingFilters();
   refreshMappingViews();
+  updateVisualizationContext();
   hideMsg();
 }
 
@@ -134,6 +136,8 @@ export function removeCatalogSource(index) {
     sourceStore.activeCatalogSourceIndex = -1;
     refreshCatalogSourceSelect();
     clearCatalogUI();
+    if (uiStore.uiState.dataMode === 'catalog' && uiStore.uiState.view !== 'home')
+      switchTab('list');
     return;
   }
   if (index < sourceStore.activeCatalogSourceIndex) {
@@ -155,6 +159,8 @@ export function removeComponentSource(index) {
     sourceStore.activeComponentSourceIndex = -1;
     refreshComponentSourceSelect();
     clearComponentUI();
+    if (uiStore.uiState.dataMode === 'component' && uiStore.uiState.view !== 'home')
+      switchTab('components');
     return;
   }
   if (index < sourceStore.activeComponentSourceIndex) {
@@ -176,6 +182,8 @@ export function removeMappingSource(index) {
     sourceStore.activeMappingSourceIndex = -1;
     refreshMappingSourceSelect();
     clearMappingUI();
+    if (uiStore.uiState.dataMode === 'mapping' && uiStore.uiState.view !== 'home')
+      switchTab('mappings');
     return;
   }
   if (index < sourceStore.activeMappingSourceIndex) {

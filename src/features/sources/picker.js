@@ -114,7 +114,12 @@ export function renderSourcePicker(
         onRemove(index);
         if (isKern()) {
           const next = menuEl.querySelector('.source-item-button');
-          (next || buttonEl.closest('.sidebar-section')?.querySelector('summary'))?.focus();
+          const target = document.body.classList.contains('empty-workspace')
+            ? document.querySelector(
+                'main [role="tabpanel"]:not(.hidden) .workspace-empty-state h3',
+              )
+            : next || buttonEl.closest('.sidebar-section')?.querySelector('summary');
+          target?.focus();
         }
       });
       row.appendChild(removeBtn);

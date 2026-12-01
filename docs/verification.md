@@ -1,5 +1,61 @@
 # Prüfstände und historische Nachweise
 
+## CI-Korrektur für reservierten Scrollleistenplatz – 1. Dezember 2026
+
+Der [PR-Lauf #33](https://github.com/bsi-community/Stand-der-Technik-Viewer/actions/runs/46725740559)
+zu `a348592` bestand 446 Browsertests; sieben Chromium-Fälle scheiterten allein
+an der Zentrierungsmessung. Im festgelegten Linux-Container ließ sich genau dieser
+Fehler reproduzieren (sieben Fehler, sechs erfolgreiche Chromium-Fälle).
+
+KERN setzt `scrollbar-gutter: stable` auf `html`. Bei 1895 Pixeln Fensterbreite
+betrug die tatsächliche Layoutbreite 1880 Pixel, der Uploadbereich lag korrekt
+zwischen x=380 und x=1500. Chromium meldete dennoch 1895 für `innerWidth` und
+`clientWidth`; der Test errechnete deshalb fälschlich 7,5 Pixel Abweichung.
+Die Zentrierung wird jetzt gegen das Layoutrechteck des Wurzelelements gemessen.
+Die Grenze bleibt unter zwei Pixeln; Seitenüberlauf wird separat mit höchstens
+einem Pixel Toleranz geprüft. Keine Tests, Retries oder CI-Schritte wurden entfernt.
+
+Nach der Korrektur bestehen alle 39 betroffenen Tests in Chromium, Firefox und
+WebKit sowohl unter macOS als auch im Linux-amd64-Container mit dem im Workflow
+festgelegten Playwright-Image 1.63.0. ESLint, Prettier und `git diff --check` bestehen.
+Die Viewer-Anwendung und ihre Styles wurden nicht geändert. Die folgenden
+vollständigen Prüfnachweise des vorherigen Standes bleiben als Historie erhalten.
+
+## Zentrierte leere Arbeitsbereiche – 1. Dezember 2026
+
+Ausgangsstand: `0b2bf32` (Merge von PR #32), neuer Branch
+`codex/center-empty-workspaces`. Ohne geladene Quelle des jeweiligen Modells bleibt
+nur der zentrierte Uploadbereich sichtbar. Die Sichtbarkeit richtet sich nach den
+geladenen Dokumenten; leere Suchergebnisse und Dokumente ohne Datensätze behalten
+ihr Seitenmenü. Die letzte Quelle zu entfernen führt aus jeder Darstellung zurück
+zum Uploadbereich und setzt den Fokus auf dessen Überschrift. Ausstehende
+Suchaktualisierungen werden beim Leeren abgebrochen, damit sie diesen Fokus nicht
+durch erneutes Rendering entfernen.
+
+Erfolgreich geprüft unter macOS mit Node.js 24.22.3 und Playwright 1.63.0:
+
+- ESLint, Prettier, Typprüfung und 79 Unit-/Architekturtests.
+- Entwicklungsbuild und Prüfung des statischen Artefakts.
+- 453 Browsertests in Chromium, Firefox und WebKit, darunter die neuen Abläufe
+  für alle drei Arbeitsbereiche: Tastatur-Dateiauswahl, URL, Drag-and-drop,
+  ungültige Dateien und anschließende Wiederherstellung, mehrere Quellen,
+  Quellenentfernung, Wechsel zu leeren Bereichen, Rückkehr von der Startseite,
+  Filter ohne Treffer und Dokumente ohne Datensätze.
+- Abschließend 54 gezielte Browserprüfungen einschließlich zusätzlicher
+  Assertions für tatsächlich leere Suchergebnisse und fehlende JavaScript-Fehler.
+- Alle zehn Legacy-Bildvergleiche identisch; die Referenz wurde nicht verändert.
+- Release-Build einschließlich Isolationsprüfung sowie 39 Release-Browsertests.
+  Die bisherigen Prüfungen beschädigter Startstrukturen und verzögerter Assets
+  bleiben erhalten.
+- Leere Ansichten bei 320, 375, 800, 1440 und 1895 CSS-Pixeln auf Zentrierung und
+  Seitenüberlauf geprüft. Desktop- und Mobilbilder wurden zusätzlich visuell
+  kontrolliert. Bestehende Seitenleistenprüfungen decken weiterhin Skalierung
+  mit 125/150 %, Ersatzschriften, große Kataloge und wiederholte Ansichtswechsel ab.
+
+Keine neue Betriebssystemprüfung unter Windows, Screenreader-Abnahme oder Live-
+Veröffentlichung. Externe Antworten werden in den automatisierten Tests durch
+synthetische Fixtures ersetzt. Die bisherigen datierten Nachweise folgen unverändert.
+
 ## Wiederherstellung des nachgewiesenen Windows-Fehlerbilds – 1. Dezember 2026
 
 Ausgangsstand dieses Folgeschritts: `aeb75db` auf

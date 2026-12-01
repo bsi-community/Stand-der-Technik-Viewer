@@ -113,8 +113,11 @@ for (const source of ['sidebar', 'empty']) {
       'Aus dem Repository auswählen',
       'Testdefinition Infrastruktur',
     ]);
-    if (source === 'sidebar')
+    if (source === 'sidebar') {
+      await page.locator('#workspace-mapping-repository').selectOption({ label: 'Testmapping' });
+      await expect(page.locator('#mappingTab .workspace-empty-state')).toHaveCount(0);
       await page.locator('#mappingPanel [data-section="upload"] > summary').click();
+    }
     const select = page.locator(
       source === 'sidebar' ? '#bsiMappingSelect' : '#workspace-mapping-repository',
     );

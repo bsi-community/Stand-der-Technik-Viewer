@@ -1,9 +1,9 @@
 /** features/components/view: see docs/architecture.md for responsibilities. */
-import { kernContent } from '../../shared/ui/kern.js';
+import { kernContent, isKern } from '../../shared/ui/kern.js';
 import { setComponentExpansion } from '../../app/actions.js';
 import { exportComponentToPdf } from '../../app/print.js';
 import { resetComponentFilters } from '../../app/reset.js';
-import { componentStore, uiStore } from '../../app/store.js';
+import { componentStore, uiStore, hasLoadedSource } from '../../app/store.js';
 import { buildComponentGraphData } from './graph-data.js';
 import { appendImportedComponentDefinitions } from './imports-view.js';
 import { renderComponentOwner } from './owner-view.js';
@@ -121,10 +121,12 @@ export function renderComponentView() {
   return withDataMode('component', function () {
     uiStore.els.componentTab.innerHTML = '';
     if (
-      !componentStore.componentState.components.length &&
-      !componentStore.componentState.capabilities.length &&
-      !componentStore.componentState.metadata &&
-      !componentStore.componentState.backMatter
+      isKern()
+        ? !hasLoadedSource('component')
+        : !componentStore.componentState.components.length &&
+          !componentStore.componentState.capabilities.length &&
+          !componentStore.componentState.metadata &&
+          !componentStore.componentState.backMatter
     ) {
       renderSelectionState(
         uiStore.compEls.selectionState,

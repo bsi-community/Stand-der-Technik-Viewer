@@ -56,13 +56,19 @@ Die veröffentlichte GitHub-Pages-Seite bleibt davon unberührt. Für eine Prüf
 Windows diese Befehle in einem Checkout des Feature-Branches auf dem Windows-Rechner
 mit Node.js 24 und installierten Abhängigkeiten ausführen.
 
-In Firefox nacheinander Kataloge, Komponentendefinitionen und Mappings öffnen,
+In Firefox zunächst ohne Dokumente nacheinander Kataloge, Komponentendefinitionen
+und Mappings öffnen: Nur der zentrierte Uploadbereich ist sichtbar, ohne Seitenleiste
+und Null-Zähler. Anschließend je Bereich ein Dokument laden.
 „Dateiupload“ und „Inhalte filtern“ mehrfach auf- und zuklappen sowie das Fenster
 verkleinern und wieder maximieren. Nach einem Dateiimport, einer Suche und dem
 Zurücksetzen der Filter muss nur die Seitenleiste des aktiven Bereichs sichtbar
 bleiben. Uploadfelder müssen innerhalb ihres geöffneten Abschnitts liegen;
 bei geschlossenem Abschnitt dürfen sie auch per Tab nicht erreichbar sein.
 Zusätzlich mit 125 % und 150 % Browserzoom und nach Neuladen prüfen.
+Ein Filter ohne Treffer darf die Seitenleiste nicht ausblenden. Bei mehreren Quellen
+eine entfernen und prüfen, dass die Verwaltung erhalten bleibt; beim Entfernen der
+letzten Quelle muss wieder der zentrierte Uploadbereich erscheinen, auch aus einer
+Diagrammansicht. Der Tastaturfokus liegt dann auf seiner Überschrift.
 
 ## BundesSans nachreichen
 

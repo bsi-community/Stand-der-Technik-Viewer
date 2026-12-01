@@ -1,5 +1,26 @@
 # KERN UX: aktueller Stand und Migrationshistorie
 
+## CI-Folgeprüfung der leeren Arbeitsbereiche – 1. Dezember 2026
+
+Die Zentrierungsprüfung verwendet die nutzbare Dokumentbreite ohne native
+Scrollleiste. Der Linux-CI-Lauf von PR #33 hatte sieben korrekt dargestellte
+Chromium-Fälle wegen der zuvor verwendeten Fensterbreite als Fehler gemeldet.
+Die KERN-Oberfläche bleibt unverändert; die Prüfgrenzen werden nicht gelockert.
+Reproduktion und Nachprüfung sind in `docs/verification.md` dokumentiert.
+
+## Zentrierte leere Arbeitsbereiche – 1. Dezember 2026
+
+Katalog-, Komponenten- und Mappingansicht verwenden den bestehenden KERN-Uploadbereich
+als alleinigen Einstieg, solange für das jeweilige Modell kein Dokument geladen ist.
+Das äußere Seitenmenü wird nativ ausgeblendet; das Grid hat dann nur eine zentrierte
+Inhaltsspalte mit begrenzter Breite. Die Übersicht mit Null-Zählern bleibt verborgen.
+Die Prüfung verwendet geladene Quellen statt Trefferzahlen, sodass Filter ohne Treffer
+und geladene Dokumente ohne Datensätze weiterhin Quellenverwaltung ermöglichen.
+Nach Entfernen der letzten Quelle wird auch aus Diagrammen der Uploadbereich mit
+Fokus auf seiner Überschrift geöffnet. Die Legacy-Vergleichsansicht behält ihr Layout.
+Prüfnachweise stehen in `docs/verification.md`; die bisher offenen fachlichen und
+Screenreader-Abnahmen bleiben offen.
+
 ## Deutsche Assessment-Überschriften – 27. Oktober 2026
 
 Die bestehenden KERN-Aufklappbereiche verwenden für `assessment-method` ohne

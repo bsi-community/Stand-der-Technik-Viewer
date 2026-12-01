@@ -2,7 +2,7 @@
 import { renderCard, setCatalogExpansion } from '../../app/actions.js';
 import { exportToPdf } from '../../app/print.js';
 import { resetAllFilters } from '../../app/reset.js';
-import { catalogStore, uiStore } from '../../app/store.js';
+import { catalogStore, uiStore, hasLoadedSource } from '../../app/store.js';
 import { renderCatalogInfo } from './metadata.js';
 import { isFilterActive, matches } from './selectors.js';
 import { collectCatalogActiveFilterChips, renderSelectionState } from '../selection.js';
@@ -26,9 +26,11 @@ export function renderList() {
     }
     var activeCatalogChips = collectCatalogActiveFilterChips();
     if (
-      !catalogStore.state.controls.length &&
-      !catalogStore.state.catalogMetadata &&
-      !catalogStore.state.catalogBackMatter
+      isKern()
+        ? !hasLoadedSource('catalog')
+        : !catalogStore.state.controls.length &&
+          !catalogStore.state.catalogMetadata &&
+          !catalogStore.state.catalogBackMatter
     ) {
       renderSelectionState(
         uiStore.els.selectionState,

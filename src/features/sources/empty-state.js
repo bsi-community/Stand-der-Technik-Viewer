@@ -134,6 +134,7 @@ export function renderWorkspaceEmptyState(container, mode) {
   inner.className = 'workspace-empty-inner';
   var title = document.createElement('h3');
   title.id = 'workspace-empty-title-' + mode;
+  if (isKern()) title.tabIndex = -1;
   title.textContent = cfg.title;
   inner.appendChild(title);
 

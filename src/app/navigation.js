@@ -10,11 +10,12 @@ import {
   renderTargetHierarchyView,
   showHomePage,
 } from './actions.js';
-import { catalogStore, componentStore, uiStore } from './store.js';
+import { catalogStore, componentStore, uiStore, hasLoadedSource } from './store.js';
 import { resetTargetHierarchyDetails } from '../features/visualizations/target-hierarchy.js';
 import { $$, cssId } from '../shared/dom.js';
 import { hideEffortTooltip } from '../shared/ui/effort-tooltip.js';
 import { updateHeaderSubtitle } from '../shared/ui/overview.js';
+import { isKern } from '../shared/ui/kern.js';
 import { syncKernNavigation } from '../shared/ui/kern-navigation.js';
 
 export function setSidebarMode(mode) {
@@ -34,6 +35,9 @@ export function updateVisualizationContext() {
   var labels = { catalog: 'Kataloge', component: 'Komponentendefinitionen', mapping: 'Mappings' };
   var label = labels[uiStore.uiState.dataMode] || labels.catalog;
   var isHome = uiStore.uiState.view === 'home';
+  const emptyWorkspace = isKern() && !hasLoadedSource(uiStore.uiState.dataMode);
+  document.body.classList.toggle('empty-workspace', !isHome && emptyWorkspace);
+  document.querySelector('.wrap > aside').hidden = isKern() && (isHome || emptyWorkspace);
   var showTargetHierarchy =
     !isHome &&
     uiStore.uiState.dataMode === 'catalog' &&
@@ -53,7 +57,9 @@ export function updateVisualizationContext() {
     var visualTabs = uiStore.els.visualizationTabGroup.querySelectorAll('.tab');
     for (var vt = 0; vt < visualTabs.length; vt++) {
       var unavailable =
-        isHome || (visualTabs[vt] === uiStore.els.targetHierarchyTabButton && !showTargetHierarchy);
+        isHome ||
+        emptyWorkspace ||
+        (visualTabs[vt] === uiStore.els.targetHierarchyTabButton && !showTargetHierarchy);
       visualTabs[vt].disabled = unavailable;
       visualTabs[vt].setAttribute('aria-disabled', unavailable ? 'true' : 'false');
     }
@@ -148,6 +154,18 @@ export function switchTab(name) {
     persistViewerTabState(name);
     showHomePage(true);
     return;
+  }
+  if (
+    isKern() &&
+    !hasLoadedSource(uiStore.uiState.dataMode) &&
+    ['graph', 'sunburst', 'bar', 'target-hierarchy'].includes(name)
+  ) {
+    name =
+      uiStore.uiState.dataMode === 'component'
+        ? 'components'
+        : uiStore.uiState.dataMode === 'mapping'
+          ? 'mappings'
+          : 'list';
   }
   if (
     name === 'target-hierarchy' &&

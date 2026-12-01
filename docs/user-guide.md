@@ -12,6 +12,14 @@ daneben ist ein Logo ohne eigene Klickfunktion.
 
 Die Arbeitsbereiche `Kataloge`, `Komponentendefinitionen` und `Mappings` besitzen
 jeweils eine Seitenleiste für Dateiupload, geladene Quellen sowie Suche und Filter.
+Sie erscheint erst, wenn im jeweiligen Bereich ein Dokument geladen ist. Zuvor
+steht der Uploadbereich mit Dateiauswahl, URL und Repositoryauswahl mittig auf der
+Seite; Seitenleiste und Übersicht mit Null-Zählern bleiben ausgeblendet.
+Dokumente in einem anderen Arbeitsbereich ändern daran nichts. Auch ein geladenes
+Dokument ohne Datensätze behält seine Quellenverwaltung. Werden durch einen Filter
+alle Treffer ausgeblendet, bleibt die Seitenleiste ebenfalls sichtbar. Nach Entfernen
+der letzten Quelle erscheint wieder der zentrale Uploadbereich; der Tastaturfokus
+wechselt zu dessen Überschrift. Diagramme stehen erst nach einem Import zur Verfügung.
 Unterhalb der Arbeitsbereichsnavigation stehen die zugehörige Inhaltsansicht und
 die Diagrammtabs. Auf schmalen Bildschirmen ordnen sich Bereiche um; breite
 Fachtabellen können innerhalb ihres Rahmens horizontal gescrollt werden.
@@ -24,7 +32,7 @@ Fachtabellen können innerhalb ihres Rahmens horizontal gescrollt werden.
    - über die Dateiauswahl eine lokale OSCAL-JSON-Datei auswählen oder
    - eine URL zu einem OSCAL-JSON-Dokument eingeben und laden.
 
-   Lokale JSON-Uploads und URL-Importe stehen in der Katalog-, Komponenten- und Mappingansicht im linken Arbeitsbereich zur Verfügung. Die Repository-Auswahl wird für Kataloge, Komponentendefinitionen und Mappings angeboten – sowohl unter Dateiupload in der Seitenleiste als auch als dritte Ladeoption im noch leeren Arbeitsbereich.
+   Lokale JSON-Uploads und URL-Importe stehen zunächst im zentralen Uploadbereich und nach dem Laden eines Dokuments in der linken Seitenleiste zur Verfügung. Die Repository-Auswahl wird für Kataloge, Komponentendefinitionen und Mappings angeboten – sowohl unter Dateiupload in der Seitenleiste als auch als dritte Ladeoption im noch leeren Arbeitsbereich.
 
 2. Nach dem Laden können die Katalog-, Komponenten- oder Mappingansicht sowie Suche, Filter, Diagramme, JSON-Detailanzeigen und PDF-Export verwendet werden. Bei geeigneten Katalogen erscheint zusätzlich der Tab `Vererbung Zielobjektkategorien`. Beim Import von Komponentendefinitionen und Mapping Collections ergänzt der Viewer passende öffentliche Kataloge automatisch. Nicht auffindbare Kataloge können weiterhin manuell geladen werden.
 
@@ -144,7 +152,7 @@ Die obere Menüleiste führt zu den Arbeitsbereichen: `Kataloge`, `Komponentende
 
 `Vererbung Zielobjektkategorien` ersetzt die frühere globale JSON-Gesamtansicht. Der Tab wird ausschließlich angezeigt, wenn im aktiven Katalog mindestens eine Control die OSCAL-Property `target_object_categories` verwendet. JSON-Rohdaten einzelner Controls, Anforderungen und Komponenten bleiben über die jeweiligen `JSON`-Buttons verfügbar.
 
-In der Katalog-, Komponenten- und Mappingansicht steht jeweils ein linker Arbeitsbereich zur Verfügung. Beim Start stellt der Viewer eine erkannte doppelte oder beschädigte Oberflächenstruktur automatisch wieder her. Sichtbar ist nur die Seitenleiste des aktiven Arbeitsbereichs; die anderen Seitenleisten bleiben ausgeblendet. Dateiupload und Filter lassen sich unabhängig öffnen und schließen. Beim Schließen oder Wechseln der Ansicht bleiben Eingaben und Auswahlen erhalten. Dort können Inhalte über Volltextsuche und weitere vorgegebene Filterungsmöglichkeiten eingegrenzt werden.
+In der Katalog-, Komponenten- und Mappingansicht steht nach dem ersten Import jeweils ein linker Arbeitsbereich zur Verfügung. Beim Start stellt der Viewer eine erkannte doppelte oder beschädigte Oberflächenstruktur automatisch wieder her. Sichtbar ist nur die Seitenleiste des aktiven Arbeitsbereichs; die anderen Seitenleisten bleiben ausgeblendet. Dateiupload und Filter lassen sich unabhängig öffnen und schließen. Beim Schließen oder Wechseln der Ansicht bleiben Eingaben und Auswahlen erhalten. Dort können Inhalte über Volltextsuche und weitere vorgegebene Filterungsmöglichkeiten eingegrenzt werden.
 
 ### Volltextsuche in allen drei Arbeitsbereichen
 
