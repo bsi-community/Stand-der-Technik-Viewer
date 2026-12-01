@@ -1,5 +1,69 @@
 # Prüfstände und historische Nachweise
 
+## Wiederherstellung des nachgewiesenen Windows-Fehlerbilds – 1. Dezember 2026
+
+Ausgangsstand dieses Folgeschritts: `aeb75db` auf
+`codex/sidebar-layout-stability`. Die nachträglich übermittelte Datei
+`Stand der Technik-Viewer.htm` liefert den zuvor fehlenden Strukturnachweis:
+**55 Element-IDs sind doppelt vorhanden**, darunter Komponenten-URL, Komponentensuche,
+Mapping-Panel und Startseite; außerdem existieren **zwei `main`-Bereiche**.
+Der Abschnitt ab der Komponenten-URL bis zur Startseite ist wiederholt. Seine
+schließenden Container verschieben die zweite Filtergruppe und den eigentlichen
+Katalog-Hauptinhalt aus dem ursprünglichen Arbeitsbereich. Der erste, korrekt
+initialisierte Komponentenbereich bleibt ausgeblendet; die uninitialisierte Kopie
+erscheint daneben bzw. darunter. Das erklärt die Screenshots und die Grenzen der
+ersten reinen Sichtbarkeitsabsicherung.
+
+Die Kopie enthält einen Hinweis auf das Herausfiltern aktiver Inhalte aus einer
+E-Mail. Sie ist daher kein unveränderter HTTP-Mitschnitt. Der Hinweis belegt weder,
+dass die Verdopplung durch diesen Filter entstand, noch einen Fehler im Browser
+oder Hosting. In den separat abgerufenen veröffentlichten HTML-Dateien gibt es
+diese Verdopplung nicht. Der Entstehungsweg der beschädigten Daten bleibt offen;
+die konkrete fehlerhafte Struktur und ihre Auswirkungen sind jetzt nachgewiesen.
+Die Margin-Regeln erzeugen keine HTML-Elemente und erklären diese Doppelungen nicht.
+
+Die neue Startprüfung kontrolliert die statischen IDs und die Arbeitsbereichsstruktur.
+Bei Beschädigung stellt sie den Body aus einer beim Build direkt aus `index.html`
+erzeugten, skriptfreien Vorlage wieder her. Version und Bild-URL stammen aus
+demselben Build. Erst danach starten KERN, Ereignisbindungen und Dateiimporte.
+Intaktes HTML wird nicht ersetzt. Es gibt keine laufende Überwachung/Neuladung
+und keinen zusätzlichen Netzabruf; spätere fremde DOM-Eingriffe sind nicht umfasst.
+
+Der synthetische Regressionstest bildet die nachgewiesene Verdopplung nach, ohne
+Nutzerdateien oder deren Inhalte einzuchecken. Vor der Korrektur scheiterten alle
+drei beschädigten Fälle in Chromium/Firefox/WebKit an den zwei Hauptbereichen;
+die drei intakten Kontrollen bestanden. Nach der Korrektur bestehen alle sechs.
+Der Test prüft zusätzlich Uploads aller drei Modelle, Suche/Reset, Bildladen,
+richtige Bereichstrennung und schmale Darstellung.
+
+Zusätzlich wurde die tatsächlich übermittelte HTML-Datei lokal mit dem passenden
+Stylesheet als Ausgangsbild gerendert und separat mit dem korrigierten Startcode
+geladen. Chromium, Firefox 155, WebKit und der unveränderte Firefox **153.7.0 ESR**
+zeigten vorher jeweils zwei Hauptbereiche/Komponentenfelder und nachher jeweils
+einen korrekt eingeordneten Bereich ohne sichtbare fremde Filter. Anschließend
+wurden jeweils 899 Anforderungen des vorhandenen BSI-Kernels geladen; auch bei
+375 Pixeln trat kein horizontaler Seitenüberlauf auf. Desktop-Vorher-/Nachherbilder
+wurden visuell geprüft. Diese Browser liefen unter macOS; eine Ausführung auf
+dem ursprünglichen Windows-Gerät wurde damit nicht behauptet.
+
+Erfolgreicher vollständiger Prüfstand (Node.js 24.22.3, macOS):
+
+- ESLint, Prettier, TypeScript und alle 79 Unit-/Architekturtests.
+- 414 reguläre Browsertests in Chromium, Firefox und WebKit, einschließlich Druck.
+- 39 Release-Tests in diesen drei Browsern.
+- Zusätzlich 135 End-to-End- und 13 Release-Tests in Firefox 153.7.0 ESR.
+- Beide Builds, Artefakt-/Release-Isolationsprüfungen und alle zehn unveränderten
+  Legacy-Bildvergleiche; keine Referenzen aktualisiert.
+- `git diff --check` und lokale Dokumentationslinks.
+
+Die drei Drucksimulationen wurden nur im zusätzlichen ESR-Lauf ausgeschlossen,
+weil der BiDi-Treiber das Druckmedium nicht umschaltet (siehe vorheriger Befund).
+Sie bleiben unverändert Teil der bestandenen regulären Browser-Suite. Die
+öffentliche Seite wird erst nach Push, PR, Merge und erfolgreichem Pages-Deployment
+aktualisiert. Nach der Veröffentlichung bleibt eine Abnahme auf dem betroffenen
+Windows-Gerät sinnvoll; die Wiederherstellung der gelieferten Struktur ist lokal
+nachgewiesen.
+
 ## Nachprüfung fremder Komponentenfilter – 1. Dezember 2026
 
 Nach den zusätzlichen Screenshots wurde die Prüfung auf die vollständige

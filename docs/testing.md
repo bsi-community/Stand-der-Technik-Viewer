@@ -182,3 +182,14 @@ Arbeitsbereich. Nach Bereichswechseln darf genau eine Überschrift „Inhalte fi
 sichtbar sein; auch sämtliche Nachfahren inaktiver Seitenleisten müssen ohne
 Layoutfläche bleiben. Dies erfasst insbesondere fremde Komponentenfilter in der
 Katalogansicht und aus ihrem Container geratene Abschnitte.
+
+`sidebar-recovery.spec.js` bildet die aus einer Windows-Fehlerkopie nachgewiesene
+Verdopplung mit rein synthetischem Markup nach: Der Abschnitt ab der Komponenten-URL
+bis zum ersten Startseiten-Container wird ein zweites Mal eingesetzt. Dadurch
+entstehen doppelte Komponenten-/Mapping-IDs, frei stehende Filter und zwei
+Hauptbereiche. Der Test verlangt nach dem Start genau einen vollständigen
+Arbeitsbereich, richtige Bereichstrennung, funktionierende Uploads aller drei
+Modelle, Katalogsuche/Reset, ein geladenes Markenbild und schmale Darstellung.
+Ein identischer Test mit intaktem HTML verlangt ausdrücklich, dass keine
+Wiederherstellung ausgelöst wird. Die übermittelte Nutzerdatei wird nicht als
+Fixture eingecheckt.

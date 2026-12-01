@@ -144,7 +144,7 @@ Die obere Menüleiste führt zu den Arbeitsbereichen: `Kataloge`, `Komponentende
 
 `Vererbung Zielobjektkategorien` ersetzt die frühere globale JSON-Gesamtansicht. Der Tab wird ausschließlich angezeigt, wenn im aktiven Katalog mindestens eine Control die OSCAL-Property `target_object_categories` verwendet. JSON-Rohdaten einzelner Controls, Anforderungen und Komponenten bleiben über die jeweiligen `JSON`-Buttons verfügbar.
 
-In der Katalog-, Komponenten- und Mappingansicht steht jeweils ein linker Arbeitsbereich zur Verfügung. Sichtbar ist nur die Seitenleiste des aktiven Arbeitsbereichs; die anderen Seitenleisten bleiben ausgeblendet. Dateiupload und Filter lassen sich unabhängig öffnen und schließen. Beim Schließen oder Wechseln der Ansicht bleiben Eingaben und Auswahlen erhalten. Dort können Inhalte über Volltextsuche und weitere vorgegebene Filterungsmöglichkeiten eingegrenzt werden.
+In der Katalog-, Komponenten- und Mappingansicht steht jeweils ein linker Arbeitsbereich zur Verfügung. Beim Start stellt der Viewer eine erkannte doppelte oder beschädigte Oberflächenstruktur automatisch wieder her. Sichtbar ist nur die Seitenleiste des aktiven Arbeitsbereichs; die anderen Seitenleisten bleiben ausgeblendet. Dateiupload und Filter lassen sich unabhängig öffnen und schließen. Beim Schließen oder Wechseln der Ansicht bleiben Eingaben und Auswahlen erhalten. Dort können Inhalte über Volltextsuche und weitere vorgegebene Filterungsmöglichkeiten eingegrenzt werden.
 
 ### Volltextsuche in allen drei Arbeitsbereichen
 

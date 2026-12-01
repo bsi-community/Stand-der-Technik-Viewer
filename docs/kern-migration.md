@@ -595,3 +595,16 @@ HTML-Zuordnung und Eindeutigkeit aller Seitenleisten sowie Firefox 153.7.0 ESR.
 Auch dort konnte der vollständige Windows-Fehler unter macOS nicht reproduziert
 werden. Die Abnahme dieses konkreten Fehlerbilds bleibt offen; Details und
 Testtreibergrenzen stehen im aktuellen [Prüfbericht](verification.md).
+
+## Nachweis und Wiederherstellung doppelter Startstruktur – 1. Dezember 2026
+
+Die anschließend übermittelte Windows-HTML-Kopie belegt einen wiederholten
+Abschnitt ab der Komponenten-URL, doppelte Komponenten-/Mapping-IDs und zwei
+`main`-Bereiche. Das Fehlerbild ist damit reproduzierbar; eine reine Ausblendung
+des originalen Komponentenpanels kann die außerhalb liegende Kopie nicht beseitigen.
+Die Startprüfung stellt in diesem Fall die komplette ursprüngliche Oberfläche aus
+der gebündelten Vorlage wieder her, bevor KERN und die Anwendung initialisiert
+werden. KERN-Bausteine, Margins und Einrückungen bleiben fachlich unverändert.
+Der Entstehungsweg der doppelten HTML-Daten ist weiterhin nicht nachgewiesen;
+der konkrete Strukturfehler und seine Wiederherstellung sind nun testbar.
+Siehe den neuesten [Prüfbericht](verification.md).

@@ -15,6 +15,17 @@ npm run preview -- --outDir dist-release
 
 Auf einem eigenen Feature-Branch arbeiten; `main` nicht für ungeprüfte Änderungen verwenden. Vorschau: `http://127.0.0.1:4173/Stand-der-Technik-Viewer/`. Das ist derselbe Produktionsbuild und derselbe URL-Unterpfad wie bei Pages. Für die Entwicklung zusätzlich `npm run dev` verwenden. `dist/` und `dist-release/` nicht von Hand bearbeiten. `dist/` enthält die Entwicklungsversion mit historischen Vergleichsszenarien; ausschließlich `dist-release/` ist zur Veröffentlichung vorgesehen.
 
+## Beschädigte Startstruktur
+
+Die Anwendung enthält eine aus `index.html` erzeugte Ersatzvorlage. Erkannte
+Doppelungen oder beschädigte Seitenleisten-/Hauptbereichsstrukturen werden einmalig
+vor der Initialisierung ersetzt. `data-viewer-shell-recovered="true"` am
+`html`-Element kennzeichnet diesen Fall für die technische Diagnose. Eine intakte
+Seite benötigt keine Wiederherstellung und keinen weiteren Netzwerkabruf.
+Die Versionsprüfung bleibt vorgeschaltet; eine laufende Arbeitssitzung wird nicht
+neu aufgebaut. Wiederkehrende Veränderungen der ausgelieferten HTML-Daten sollten
+zusätzlich entlang des tatsächlichen Übertragungswegs untersucht werden.
+
 ## Veröffentlichung des aktuellen Viewers
 
 Die KERN-Umstellung ist auf `main` übernommen. Pages verwendet **GitHub Actions**;

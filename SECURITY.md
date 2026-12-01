@@ -4,6 +4,15 @@ Der Viewer verarbeitet lokale JSON-Dateien im Browser; es gibt keinen eigenen Up
 
 Der Viewer ist eine Anzeigeanwendung, kein vollständiger OSCAL-Schemavalidator. Die unterstützte Struktur wird beim Einlesen geprüft und aufbereitet; erfolgreiche Anzeige ist kein Nachweis fachlicher oder vollständiger Schema-Konformität.
 
+## Wiederherstellung der Startoberfläche
+
+Die Strukturprüfung vor dem Anwendungsstart kann eine beschädigte Oberfläche aus
+der beim Build erzeugten `index.html`-Vorlage ersetzen. Das dafür verwendete HTML
+stammt ausschließlich aus dem Repository und wird mit dem Programm gebündelt;
+Nutzerdokumente, URL-Antworten und gespeicherte Fehlerseiten werden niemals als
+Ersatzvorlage übernommen. Diese Funktion ist keine Sicherheitsprüfung fremden HTMLs.
+Sie läuft vor Dateiimporten und benötigt keine zusätzlichen externen Anfragen.
+
 ## Automatische Katalogabrufe
 
 Auch ein lokaler Komponenten- oder Mappingimport kann passende öffentliche

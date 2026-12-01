@@ -20,6 +20,8 @@ Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1
 
 ### Behoben
 
+- Doppelte oder strukturell beschädigte Startseiten werden vor der Initialisierung aus der mitgelieferten Viewer-Vorlage wiederhergestellt. Dadurch können wiederholte Komponenten-/Mapping-Abschnitte und ein zweiter Hauptbereich nicht dauerhaft die Katalogansicht überlagern; intakte Seiten und laufende Sitzungen werden nicht neu aufgebaut.
+
 - Release-Regressionstests prüfen zusätzlich eindeutige Seitenleisten-Elemente, die vollständige Zuordnung ihrer Upload-/Filterbereiche und unsichtbare Komponentenfilter in der Katalogansicht vor und nach der Initialisierung.
 
 - Seitenleisten bereits im initialen HTML auf den aktiven Arbeitsbereich begrenzt; Ansichtswechsel synchronisieren native Sichtbarkeit und CSS-Zustand. Geschlossene Upload-/Filterbereiche werden ausdrücklich aus dem Layout genommen, und die Seitenleiste verwendet einen einfachen vertikalen Fluss statt eines zusätzlichen Grids. Dies sichert insbesondere verzögerten Seitenaufbau und erneute Layoutberechnungen ab.
