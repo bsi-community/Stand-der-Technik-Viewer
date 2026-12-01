@@ -33,12 +33,17 @@ async function empty(page, area) {
     await expect(page.getByText(label, { exact: true }).filter({ visible: true })).toHaveCount(0);
   const geometry = await page.locator(`#${area.view} .workspace-empty-state`).evaluate((el) => {
     const r = el.getBoundingClientRect();
+    // KERN reserves scrollbar-gutter: stable on html. Chromium can include that
+    // gutter in innerWidth/clientWidth; the root's layout rectangle excludes it.
+    const root = document.documentElement;
+    const bounds = root.getBoundingClientRect();
     return {
-      centered: Math.abs((r.left + r.right) / 2 - innerWidth / 2) < 2,
-      overflow: document.documentElement.scrollWidth > innerWidth + 1,
+      centerOffset: Math.abs((r.left + r.right - bounds.left - bounds.right) / 2),
+      horizontalOverflow: root.scrollWidth - root.clientWidth,
     };
   });
-  expect(geometry).toEqual({ centered: true, overflow: false });
+  expect(geometry.centerOffset).toBeLessThan(2);
+  expect(geometry.horizontalOverflow).toBeLessThanOrEqual(1);
 }
 
 test.beforeEach(async ({ page }) => {

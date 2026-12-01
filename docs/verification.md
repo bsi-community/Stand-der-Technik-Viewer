@@ -1,5 +1,26 @@
 # Prüfstände und historische Nachweise
 
+## CI-Korrektur für reservierten Scrollleistenplatz – 1. Dezember 2026
+
+Der [PR-Lauf #33](https://github.com/bsi-community/Stand-der-Technik-Viewer/actions/runs/46725740559)
+zu `a348592` bestand 446 Browsertests; sieben Chromium-Fälle scheiterten allein
+an der Zentrierungsmessung. Im festgelegten Linux-Container ließ sich genau dieser
+Fehler reproduzieren (sieben Fehler, sechs erfolgreiche Chromium-Fälle).
+
+KERN setzt `scrollbar-gutter: stable` auf `html`. Bei 1895 Pixeln Fensterbreite
+betrug die tatsächliche Layoutbreite 1880 Pixel, der Uploadbereich lag korrekt
+zwischen x=380 und x=1500. Chromium meldete dennoch 1895 für `innerWidth` und
+`clientWidth`; der Test errechnete deshalb fälschlich 7,5 Pixel Abweichung.
+Die Zentrierung wird jetzt gegen das Layoutrechteck des Wurzelelements gemessen.
+Die Grenze bleibt unter zwei Pixeln; Seitenüberlauf wird separat mit höchstens
+einem Pixel Toleranz geprüft. Keine Tests, Retries oder CI-Schritte wurden entfernt.
+
+Nach der Korrektur bestehen alle 39 betroffenen Tests in Chromium, Firefox und
+WebKit sowohl unter macOS als auch im Linux-amd64-Container mit dem im Workflow
+festgelegten Playwright-Image 1.63.0. ESLint, Prettier und `git diff --check` bestehen.
+Die Viewer-Anwendung und ihre Styles wurden nicht geändert. Die folgenden
+vollständigen Prüfnachweise des vorherigen Standes bleiben als Historie erhalten.
+
 ## Zentrierte leere Arbeitsbereiche – 1. Dezember 2026
 
 Ausgangsstand: `0b2bf32` (Merge von PR #32), neuer Branch

@@ -30,6 +30,13 @@ Treffer, Dokumente ohne Datensätze sowie Entfernen der letzten Quelle aus einem
 Diagramm mit anschließendem Tastaturfokus im Uploadbereich. Die bestehenden
 Seitenleisten- und Releaseprüfungen laden vor der Bedienung des Menüs ein Dokument.
 Die statischen Strukturprüfungen vor dem Anwendungsstart bleiben erhalten.
+Die Zentrierungsprüfung verwendet das Layoutrechteck von `document.documentElement`
+(`getBoundingClientRect()`). KERN reserviert mit `scrollbar-gutter: stable` Platz;
+Chromium kann diesen in `innerWidth` und `clientWidth` weiterhin mitzählen. Das
+Layoutrechteck entspricht dagegen der tatsächlich verfügbaren Inhaltsfläche.
+Seitenüberlauf wird separat mit `scrollWidth - clientWidth` geprüft.
+Die Toleranzen bleiben unter zwei CSS-Pixeln für die Zentrierung bzw. höchstens
+einem Pixel für Überlauf.
 
 ## Regression und Testdaten
 
