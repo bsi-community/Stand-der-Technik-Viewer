@@ -1,4 +1,5 @@
 /** Render each catalog part in source order, including nested sections. */
+import { valueOfProp } from '../../domain/properties.js';
 import { renderMarkupWithParams, renderTextWithParams } from '../../shared/markup.js';
 import { containsAnySearchTerm, parseSearchQuery } from '../../shared/search.js';
 
@@ -8,7 +9,12 @@ const partLabels = new Map([
   ['assessment-objective', 'Prüfziel'],
 ]);
 
-export function renderCatalogParts(parts, paramMap, query) {
+export function renderCatalogParts(
+  parts,
+  paramMap,
+  query,
+  { expanded = false, overviewLabel = 'overview' } = {},
+) {
   const searchQuery = parseSearchQuery(query);
   function renderPart(part) {
     const children = (part.parts || []).map(renderPart).filter(Boolean);
@@ -16,16 +22,23 @@ export function renderCatalogParts(parts, paramMap, query) {
     const prose = String(part.prose || '').trim();
     if (!title && !prose && !children.length) return null;
 
+    const itemLabel = part.name === 'item' ? String(valueOfProp(part.props, 'label')).trim() : '';
     const label =
       part.name === 'statement'
         ? 'Anforderung'
-        : title || partLabels.get(part.name) || part.name || part.id || 'Part';
+        : itemLabel
+          ? [itemLabel, title].filter(Boolean).join(' – ')
+          : title ||
+            (part.name === 'overview' ? overviewLabel : partLabels.get(part.name)) ||
+            part.name ||
+            part.id ||
+            'Part';
     const matched =
-      containsAnySearchTerm(title + ' ' + prose, searchQuery) ||
+      containsAnySearchTerm(label + ' ' + title + ' ' + prose, searchQuery) ||
       children.some((child) => child.matched);
     const element = document.createElement('details');
     element.className = 'catalog-part';
-    element.open = part.name === 'statement' || matched;
+    element.open = expanded || part.name === 'statement' || matched;
     element.innerHTML =
       '<summary><strong>' + renderTextWithParams(label, paramMap, query) + '</strong></summary>';
     if (prose) {

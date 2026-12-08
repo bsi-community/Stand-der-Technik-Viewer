@@ -9,7 +9,7 @@ export function exportToPdf(event) {
     return printKernDocument(
       uiStore.els.listTab,
       catalogStore.state.catalogMetadata?.title || 'Anforderungen',
-      !!catalogStore.state.controls?.length,
+      !!(catalogStore.state.controls?.length || catalogStore.state.groupRoots?.length),
       event?.currentTarget,
     );
   try {

@@ -1,5 +1,43 @@
 # Prüfstände und historische Nachweise
 
+## Statement-Labels und Gruppen-Overviews – 8. Dezember 2026
+
+Ausgangsstand: `1f7b3ef` (PR #33), Branch
+`codex/catalog-item-labels-group-overviews`. Items zeigen ihre `label`-Property;
+Gruppen-Overviews bleiben beim Import erhalten und werden vor Untergruppen und
+Controls angezeigt. Reine Begriffskataloge funktionieren auch ohne Controls,
+einschließlich Übersicht und Druckkopie. Control-Suche und Filter behalten ihre
+bisherige Semantik; Item-Labels ergänzen den Suchtext.
+
+Erfolgreich geprüft unter macOS mit Node.js 24.22.3 und Playwright 1.63.0:
+
+- ESLint, Prettier, Typprüfung und 82 Unit-/Architekturtests.
+- Entwicklungs- und Release-Build einschließlich statischer Artefaktprüfungen.
+- 468 reguläre Browsertests in Chromium, Firefox und WebKit.
+- Zehn vollständige, pixelidentische Legacy-Vergleiche gegen die eingefrorene Referenz.
+- 39 Release-Tests in Chromium, Firefox und WebKit.
+- 30 gezielte Part-/Overview-Tests; nach zusätzlicher Synchronisierung des Dateiimports
+  nochmals alle 15 neuen Browserfälle erfolgreich. Die Prüfung wartet auf den neuen
+  Labeltext, bevor sie die neu importierten Inhalte aufklappt.
+- Originaldatei `BSI-TR-03194-1-catalog.json` in allen drei Engines: elf Gruppen-Overviews,
+  fünf formatierte Begriffsdefinitionen, Darstellung bei 1440 und 375 Pixeln sowie
+  keine JavaScript-Seitenfehler. Desktop- und schmale Screenshots wurden gesichtet.
+- Lokale Dokumentationslinks und `git diff --check`.
+
+Die Kommandos aus `package.json` wurden über die lokal installierten CLI-Einstiegspunkte
+mit Node ausgeführt, da `npm`/`npx` in dieser Sitzung nicht im Suchpfad verfügbar waren.
+Die vollständige gebündelte Node-Laufzeit wurde verwendet; Abhängigkeiten und Lockfile
+wurden nicht geändert. Die Browserläufe verwendeten zwei Worker ohne Retries.
+Der Linux-Container und GitHub Actions wurden in dieser Sitzung nicht ausgeführt.
+
+Der Originalkatalog enthält keine Statement-Items. Die Labels a/b, verschachtelte
+Labels, Titel und Fallbacks werden deshalb mit synthetischen Daten entsprechend dem
+übermittelten Screenshot geprüft. Der Originalkatalog und die Screenshots liegen
+nicht im Commit; lokale Prüfartefakte stehen unter `test-results/real-catalog/` und
+`test-results/final-overviews/`. Die Druckprüfung verwendet eine ersetzte `window.print`
+und prüft zusätzlich die Sichtbarkeit unter emuliertem Druckmedium. Sie ersetzt keinen
+nativen Druckdialog, Screenreadertest oder eine fachliche Gesamtabnahme.
+
 ## CI-Korrektur für reservierten Scrollleistenplatz – 1. Dezember 2026
 
 Der [PR-Lauf #33](https://github.com/bsi-community/Stand-der-Technik-Viewer/actions/runs/46725740559)

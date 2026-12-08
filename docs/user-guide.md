@@ -235,6 +235,15 @@ auf schmalen Bildschirmen wird diese platzsparend angepasst. Maßgeblich ist die
 OSCAL-Struktur, nicht die Schreibweise der ID. Die Einrückung bleibt bei Filterung
 und in der Druckansicht erhalten.
 
+### Überblick einer Gruppe
+
+Gruppen-Parts mit `name: overview` erscheinen als zunächst aufgeklappter „Überblick“
+(oder mit eigenem Titel) vor Untergruppen und Anforderungen. Absätze, Hervorhebungen,
+Listen, Links und verschachtelte Parts bleiben erhalten. Dies gilt auch für Gruppen
+und Kataloge ohne Controls, etwa reine Begriffsbestimmungen. Die Druckausgabe enthält
+diese Inhalte ebenfalls. Bei aktiven Filtern und bei der Control-Suche erscheinen
+weiterhin nur Gruppen mit passenden Anforderungen; ihre Overviews liefern den Kontext.
+
 ### Informationen pro Anforderung
 
 - Titel und ID
@@ -259,6 +268,7 @@ und in der Druckansicht erhalten.
 ### Detaildarstellung pro Anforderung
 
 - Jeder `part` wird einzeln in der Reihenfolge des Katalogs angezeigt, auch bei mehrfach gleichem `name` oder `title`. Verschachtelte Parts erscheinen unter ihrem übergeordneten Part.
+- `item` zeigt eine vorhandene, nicht leere `label`-Property, zum Beispiel `a` oder `b`. Ein eigener Titel wird ergänzt (`a – Titel`). Ohne Label bleibt der eigene Titel beziehungsweise `item` sichtbar. Labels werden bei der Control-Suche berücksichtigt.
 - `statement` heißt immer `Anforderung`, unabhängig von einem eigenen `title`, und ist zunächst aufgeklappt.
 - Alle anderen Part-Typen verwenden bevorzugt ihren eigenen, nicht leeren `title`. Fehlt dieser, bleibt die bisherige Bezeichnung erhalten: `Hinweise` für `guidance`, `Prüfmethode` für `assessment-method` und `Prüfziel` für `assessment-objective`; ansonsten der Part-Name, ersatzweise die ID oder `Part`.
 - Beispielsweise werden zwei `guidance`-Parts mit den Titeln `Assessment Guidance` und `Implementation Guidance` als zwei getrennte Bereiche angezeigt.
