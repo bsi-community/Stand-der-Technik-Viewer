@@ -88,17 +88,20 @@ summary {
   font-family: var(--viewer-font);
   font-size: 14px;
 }
-.control-card-body details {
+.control-card-body details,
+.catalog-group-overview .catalog-part {
   margin: 0 0 12px;
   padding: 0 16px 12px;
   background: white;
   border: 0;
   border-left: 3px solid var(--muted);
 }
-.control-card-body details[open] {
+.control-card-body details[open],
+.catalog-group-overview .catalog-part[open] {
   border-left-color: var(--accent);
 }
-.control-card-body summary {
+.control-card-body summary,
+.catalog-group-overview .catalog-part > summary {
   font-size: 16px;
 }
 .catalog-md {
@@ -213,4 +216,9 @@ summary {
   .card.control-card.enhancement {
     margin-inline-start: min(var(--enh-indent-mobile), var(--enh-indent-limit));
   }
+}
+
+.catalog-group-overview {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }

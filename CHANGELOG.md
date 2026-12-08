@@ -26,6 +26,9 @@ Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1
 
 ### Behoben
 
+- Statement-Items zeigen ihre `label`-Property (z. B. a und b) statt „item“. Eigene Titel bleiben zusätzlich sichtbar; ohne Label gelten die bisherigen Fallbacks.
+- Gruppen-Overviews erscheinen mit formatierten, wiederholten und verschachtelten Inhalten vor Untergruppen und Anforderungen, auch in reinen Begriffskatalogen ohne Controls und in der Druckkopie.
+
 - Doppelte oder strukturell beschädigte Startseiten werden vor der Initialisierung aus der mitgelieferten Viewer-Vorlage wiederhergestellt. Dadurch können wiederholte Komponenten-/Mapping-Abschnitte und ein zweiter Hauptbereich nicht dauerhaft die Katalogansicht überlagern; intakte Seiten und laufende Sitzungen werden nicht neu aufgebaut.
 
 - Release-Regressionstests prüfen zusätzlich eindeutige Seitenleisten-Elemente, die vollständige Zuordnung ihrer Upload-/Filterbereiche und unsichtbare Komponentenfilter in der Katalogansicht vor und nach der Initialisierung.

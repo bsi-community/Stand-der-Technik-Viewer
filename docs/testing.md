@@ -211,3 +211,14 @@ Modelle, Katalogsuche/Reset, ein geladenes Markenbild und schmale Darstellung.
 Ein identischer Test mit intaktem HTML verlangt ausdrücklich, dass keine
 Wiederherstellung ausgelöst wird. Die übermittelte Nutzerdatei wird nicht als
 Fixture eingecheckt.
+
+## Item-Labels und Gruppen-Overviews
+
+`catalog-overviews.test.js` sichert Gruppen-Parts ohne Controls, wiederholte und
+verschachtelte Overviews sowie Parameter aus Katalog und Gruppen ab. Der bestehende
+Part-Modelltest prüft zusätzlich die Suchbarkeit verschachtelter Item-Labels.
+`catalog-overviews.spec.js` prüft Labels, Titel und Fallbacks, sichere Darstellung,
+formatierte Begriffsdefinitionen, Reihenfolge vor Controls, reine Begriffskataloge,
+Filterverhalten, Tastaturbedienung und Druckkopie mit unveränderten Aufklappzuständen.
+Layoutprüfungen laufen bei 1440, 820, 375 und 320 Pixeln in allen drei Browser-Engines.
+Die Fixtures sind synthetisch; der übermittelte BSI-Katalog bleibt außerhalb des Repositorys.

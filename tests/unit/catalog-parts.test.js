@@ -51,3 +51,39 @@ test('missing and malformed optional parts do not discard valid siblings', () =>
   expect(model.controls[0].searchText).toContain('valid');
   expect(model.controls[1].parts).toEqual([]);
 });
+
+test('item labels remain available and searchable at every depth', () => {
+  const model = parseCatalog({
+    catalog: {
+      controls: [
+        {
+          id: 'labels',
+          parts: [
+            {
+              name: 'statement',
+              parts: [
+                {
+                  name: 'item',
+                  props: [{ name: 'label', value: 'Kennzeichen' }],
+                  prose: 'Text',
+                  parts: [
+                    {
+                      name: 'item',
+                      props: [{ name: 'label', value: 'Unterpunkt' }],
+                      prose: 'Detail',
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  });
+  expect(model.controls[0].parts[0].parts[0].props).toEqual([
+    { name: 'label', value: 'Kennzeichen' },
+  ]);
+  expect(model.controls[0].searchText).toContain('kennzeichen');
+  expect(model.controls[0].searchText).toContain('unterpunkt');
+});

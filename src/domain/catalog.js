@@ -38,7 +38,11 @@ function normalizeParts(parts) {
 
 function partSearchText(parts) {
   return parts
-    .map((part) => [part.title, part.prose, partSearchText(part.parts)].join(' '))
+    .map((part) =>
+      [part.title, valueOfProp(part.props, 'label'), part.prose, partSearchText(part.parts)].join(
+        ' ',
+      ),
+    )
     .join(' ');
 }
 
@@ -284,6 +288,11 @@ export function parseCatalog(root, previous = createCatalogState()) {
         path: [].concat(path),
         parentKey: parentKey || '',
         children: [],
+        parts: normalizeParts(grp.parts),
+        paramMap: {
+          ...(parentKey ? state.groupByKey.get(parentKey)?.paramMap : buildParamMap(cat.params)),
+          ...buildParamMap(grp.params),
+        },
       };
       state.groupByKey.set(gkey, gEntry);
       if (parentKey) {

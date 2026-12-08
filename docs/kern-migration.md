@@ -1,5 +1,15 @@
 # KERN UX: aktueller Stand und Migrationshistorie
 
+## Item-Labels und Gruppen-Overviews – 8. Dezember 2026
+
+Statement-Items verwenden ihre OSCAL-Labels innerhalb der bestehenden nativen
+KERN-Aufklappbereiche. Gruppen-Overviews nutzen denselben Part-Renderer und dieselben
+Abstände, sind zunächst geöffnet und stehen vor Untergruppen und Controls.
+Reine Begriffsgruppen und Kataloge ohne Controls sind einschließlich Druckkopie
+zugänglich. Die bisherige Control-Filtersemantik bleibt bestehen. Regressionstests
+prüfen Tastaturbedienung, schmale Ansichten und sichere Markupdarstellung.
+BundesSans, echte Screenreader- und fachliche Gesamtabnahme bleiben offen.
+
 ## CI-Folgeprüfung der leeren Arbeitsbereiche – 1. Dezember 2026
 
 Die Zentrierungsprüfung verwendet die nutzbare Dokumentbreite ohne native

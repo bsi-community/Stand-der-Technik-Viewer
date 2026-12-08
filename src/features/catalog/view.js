@@ -12,7 +12,8 @@ import { renderHighlightedInline, renderTextWithParams } from '../../shared/mark
 import { hideEffortTooltip } from '../../shared/ui/effort-tooltip.js';
 import { showMsg } from '../../shared/ui/messages.js';
 import { renderOverviewCard } from '../../shared/ui/overview.js';
-import { isKern } from '../../shared/ui/kern.js';
+import { renderCatalogParts } from './parts.js';
+import { isKern, kernDetails } from '../../shared/ui/kern.js';
 
 export function renderList() {
   try {
@@ -55,10 +56,15 @@ export function renderList() {
       uiStore.els.graphInfo.textContent = 'Graph: 0 Knoten';
       return;
     }
+    const showGroupsWithoutControls =
+      isKern() && catalogStore.state.groupRoots.length > 0 && !isFilterActive();
     if (isKern()) {
       const heading = document.createElement('h2');
       heading.className = 'catalog-requirements-heading';
-      heading.textContent = 'Anforderungen';
+      heading.textContent =
+        showGroupsWithoutControls && !catalogStore.state.controls.length
+          ? 'Gruppeninhalte'
+          : 'Anforderungen';
       uiStore.els.listTab.appendChild(heading);
     }
     renderSelectionState(
@@ -68,14 +74,17 @@ export function renderList() {
       activeCatalogChips,
     );
     renderOverviewCard({
-      title: matched.length ? 'Kataloganalyse' : 'Keine Treffer im Katalog',
+      title:
+        matched.length || showGroupsWithoutControls ? 'Kataloganalyse' : 'Keine Treffer im Katalog',
       compact: true,
       showDescription: !matched.length,
       description: matched.length
         ? document.documentElement.dataset.viewerDesign === 'kern'
           ? 'Anforderungen lesen, nach Merkmalen filtern und im Zusammenhang prüfen.'
           : 'Die Übersicht priorisiert sichtbare Treffer, aktive Einschränkungen und Schnellaktionen, damit Navigation und Auswertung ohne Suchaufwand funktionieren.'
-        : 'Die aktuelle Suche oder Filterung liefert keine sichtbaren Anforderungen. Passe die Einschränkungen an oder setze sie gesammelt zurück.',
+        : showGroupsWithoutControls
+          ? 'Dieser Katalog enthält Gruppeninhalte ohne Anforderungen.'
+          : 'Die aktuelle Suche oder Filterung liefert keine sichtbaren Anforderungen. Passe die Einschränkungen an oder setze sie gesammelt zurück.',
       stats: [
         {
           label: 'Geladen',
@@ -90,7 +99,11 @@ export function renderList() {
         {
           label:
             catalogStore.state.catalogGroupMode === 'practices' ? 'Praktiken' : 'Gruppen/Themen',
-          value: String(catalogStore.allGroups.length),
+          value: String(
+            isKern()
+              ? Object.keys(catalogStore.state.groupLabelsByLevel[0]).length
+              : catalogStore.allGroups.length,
+          ),
           note:
             catalogStore.state.catalogGroupMode === 'practices'
               ? 'Erkannte Praktiken'
@@ -101,7 +114,11 @@ export function renderList() {
             catalogStore.state.catalogGroupMode === 'practices'
               ? 'Themen'
               : 'Untergruppen/Unterthemen',
-          value: String(catalogStore.allSubgroups.length),
+          value: String(
+            isKern()
+              ? Object.keys(catalogStore.state.groupLabelsByLevel[1]).length
+              : catalogStore.allSubgroups.length,
+          ),
           note: 'Zweite Gruppenebene',
         },
       ],
@@ -127,7 +144,8 @@ export function renderList() {
     for (var mi = 0; mi < matched.length; mi++) {
       matchedSet[matched[mi].id] = true;
     }
-    if (!matched.length) {
+    // Groups can contain explanatory content without any controls.
+    if (!matched.length && !showGroupsWithoutControls) {
       var emptyCard = document.createElement('div');
       emptyCard.className = 'card';
       emptyCard.textContent = 'Keine Ergebnisse für die aktuelle Filterung.';
@@ -327,6 +345,22 @@ export function renderList() {
 
       var childWrap = document.createElement('div');
       childWrap.className = depth === 0 ? 'practice-children' : 'topic-children';
+      if (isKern()) {
+        const overviews = document.createElement('div');
+        overviews.className = 'catalog-group-overview';
+        overviews.append(
+          renderCatalogParts(
+            (grp.parts || []).filter((part) => part.name === 'overview'),
+            grp.paramMap,
+            catalogStore.state.qRaw,
+            { expanded: true, overviewLabel: 'Überblick' },
+          ),
+        );
+        if (overviews.childElementCount) {
+          for (const disclosure of overviews.querySelectorAll('details')) kernDetails(disclosure);
+          childWrap.append(overviews);
+        }
+      }
       childWrap.appendChild(childFrag);
       for (var dc = 0; dc < matchedDirect.length; dc++) {
         childWrap.appendChild(renderCard(matchedDirect[dc]));
