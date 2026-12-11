@@ -50,6 +50,8 @@ test('item labels replace the technical name, preserve titles and support nested
 test('group overviews show formatted definitions, repeated and nested content before controls', async ({
   page,
 }) => {
+  await expect(page.locator('#listTab .practice-title mark')).toHaveText(['definitions', 'ANF']);
+  await expect(page.locator('#listTab .topic-title mark')).toHaveText('ANF.1');
   const overviews = page.locator('#listTab .catalog-group-overview');
   await expect(overviews).toHaveCount(3);
   await expect(overviews.locator('.catalog-part > summary')).toHaveText([

@@ -299,7 +299,9 @@ export function renderList() {
       var summary = document.createElement('summary');
       summary.className = depth === 0 ? 'practice-summary' : 'topic-summary';
       var gTitleHtml = renderTextWithParams(grp.title || '', {}, catalogStore.state.qRaw);
-      var gLabel = grp.id ? '<mark>' + escapeHtml(grp.id) + '</mark>' : '<strong>Gruppe</strong>';
+      var gLabel = grp.displayId
+        ? '<mark>' + escapeHtml(grp.displayId) + '</mark>'
+        : '<strong>Gruppe</strong>';
       var countTotal = countGroupControls(
         groupKey,
         !!active,

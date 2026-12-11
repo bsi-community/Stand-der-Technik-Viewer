@@ -229,6 +229,10 @@ Für die spätere Identifizierung des tatsächlich verwendeten Stands sollten Ma
   - Beziehungsboxen und Zielanforderung
   - Graph und Listenansicht
 
+Die Überschrift jeder Gruppe und Untergruppe zeigt den Wert der Property `label`
+vor dem Titel. Fehlt diese Property oder ist ihr Wert leer, erscheint die Gruppen-ID
+(`id`). Die Gruppenfilter verwenden dieselbe Kennung.
+
 Unteranforderungen aus verschachtelten `controls` stehen eingerückt unter ihrer
 übergeordneten Anforderung. Jede weitere Ebene erhält eine zusätzliche Einrückung;
 auf schmalen Bildschirmen wird diese platzsparend angepasst. Maßgeblich ist die
