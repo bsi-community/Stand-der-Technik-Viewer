@@ -26,6 +26,8 @@ Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1
 
 ### Behoben
 
+- Gruppenüberschriften und Gruppenfilter im Katalog zeigen die Kennung aus der Property `label`. Fehlt ein lesbarer Wert, erscheint die Gruppen-ID.
+
 - Statement-Items zeigen ihre `label`-Property (z. B. a und b) statt „item“. Eigene Titel bleiben zusätzlich sichtbar; ohne Label gelten die bisherigen Fallbacks.
 - Gruppen-Overviews erscheinen mit formatierten, wiederholten und verschachtelten Inhalten vor Untergruppen und Anforderungen, auch in reinen Begriffskatalogen ohne Controls und in der Druckkopie.
 

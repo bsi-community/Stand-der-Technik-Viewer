@@ -43,3 +43,23 @@ test('missing or malformed group parts preserve valid siblings and empty groups'
   ]);
   expect(model.groupRoots).toHaveLength(2);
 });
+
+test('group labels describe each level while filter keys keep equally labelled groups distinct', () => {
+  const groups = [
+    { id: 'first', title: 'Erste Gruppe', props: [{ name: 'label', value: ' ABC ' }] },
+    {
+      id: 'second',
+      title: 'Zweite Gruppe',
+      props: [{ name: 'label', value: 'ABC' }],
+      groups: [{ id: 'sub', props: [{ name: 'label', value: '   ' }], controls: [{ id: 'c1' }] }],
+    },
+  ];
+  const model = parseCatalog({ groups });
+  expect(model.groupByKey.get('g0')).toMatchObject({ id: 'first', displayId: 'ABC' });
+  expect(model.groupByKey.get('g1.0').displayId).toBe('sub');
+  expect(model.groupLabelsByLevel).toEqual([
+    { first: 'ABC - Erste Gruppe', second: 'ABC - Zweite Gruppe' },
+    { sub: 'sub' },
+  ]);
+  expect(model.controls[0].groupPath).toEqual(['second', 'sub']);
+});

@@ -30,11 +30,13 @@ export const catalogOverviews = {
       },
       {
         id: 'requirements',
+        props: [{ name: 'label', value: 'ANF' }],
         title: 'Anforderungen',
         parts: [{ name: 'overview', prose: 'Einleitung vor den Untergruppen.' }],
         groups: [
           {
             id: 'images',
+            props: [{ name: 'label', value: 'ANF.1' }],
             title: 'Bildmarken',
             params: [{ id: 'period', values: ['monatlich'] }],
             parts: [

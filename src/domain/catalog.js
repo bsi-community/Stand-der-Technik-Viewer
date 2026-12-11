@@ -269,20 +269,25 @@ export function parseCatalog(root, previous = createCatalogState()) {
   // Gruppen rekursiv durchlaufen. Semantisch als Praktik/Thema werden nur Treffer aus practices.csv behandelt.
   function walkGroup(grp, gpath, currentTopicId, currentPracticeId, parentKey, groupKey) {
     var groupTitle = String(grp.title || '').trim();
-    var label = grp.id || valueOfProp(grp.props, 'label') || groupTitle || fallbackGroupName;
-    var path = (gpath || []).concat([label]);
+    var gid = String(grp.id || '');
+    var displayId = String(valueOfProp(grp.props, 'label')).trim() || gid;
+    var pathId = gid || displayId || groupTitle || fallbackGroupName;
+    var path = (gpath || []).concat([pathId]);
     var depth = (gpath || []).length;
     if (depth < 2) {
-      state.groupLabelsByLevel[depth][label] = formatCatalogGroupOptionLabel(label, groupTitle);
+      state.groupLabelsByLevel[depth][pathId] = formatCatalogGroupOptionLabel(
+        displayId || pathId,
+        groupTitle,
+      );
     }
     var topicId = currentTopicId || '';
     var practiceId = currentPracticeId || '';
-    var gid = String(grp.id || '');
     var gkey = String(groupKey || '');
     if (gkey) {
       var gEntry = {
         key: gkey,
         id: gid,
+        displayId: displayId,
         title: grp.title || '',
         uuid: grp.uuid || valueOfProp(grp.props, 'alt-identifier') || '',
         path: [].concat(path),
